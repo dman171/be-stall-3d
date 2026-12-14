@@ -16,7 +16,7 @@
   #hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#7d8c97;font-size:12px}
   #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#00A8CC;font-size:15px;z-index:9;background:#eef1f3}
 </style>
-<script src="assets2.js?v=30"></script>
+<script src="assets2.js?v=31"></script>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
@@ -338,15 +338,15 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   let ns = .08; g.font = `600 ${ns * px}px ${SANS}`;
   while (Math.max(...cols.map(c => g.measureText(c[0]).width)) > inner) { ns -= .002; g.font = `600 ${ns * px}px ${SANS}`; }
   cols.forEach(([name, tag, body, proof], i) => {
-    const x = G0 * px + i * colW + colW / 2; g.textAlign = 'center';
+    const x = G0 * px + i * colW + .03 * px; g.textAlign = 'left';   // owner 14 Dec: column text left-aligned (headings stay centred)
     g.fillStyle = '#34c6e8'; g.font = `600 ${ns * px}px ${SANS}`; g.fillText(name, x, .385 * VS * px);   // owner 14 Dec: new tags + up to 4 body lines; rows tightened
     g.fillStyle = '#9fd8ea'; g.font = `600 ${.036 * px}px ${SANS}`; g.fillText(tag, x, .452 * VS * px, inner);   /* audit: more air between name and tag */
     g.fillStyle = '#e6eef1'; g.font = `500 ${.047 * px}px ${SANS}`;
     body.split('|').forEach((l, k) => g.fillText(l, x, (.538 + k * .054) * VS * px, inner));   // owner 14 Dec: more space under the tags   // hand-set line breaks
-    g.fillStyle = 'rgba(52,198,232,.55)'; g.fillRect(x - .02 * px, (.765 * VS - .039 * .71 - .025) * px, .04 * px, .003 * px);   // review 4: short rule so the gaps above read as planned
+    g.fillStyle = 'rgba(52,198,232,.55)'; g.fillRect(x, (.765 * VS - .039 * .71 - .025) * px, .04 * px, .003 * px);   // review 4: short rule so the gaps above read as planned
     g.fillStyle = '#5fd6f2'; g.font = `italic 600 ${.039 * px}px ${SANS}`;
     proof.split('|').forEach((l, k) => g.fillText(l, x, (.765 + k * .05) * VS * px, inner));
-    if (name === 'IQAir') { const fs = .036 * px, fx = x - fs / 2, fy = (.765 + .05) * VS * px - fs * .86, a = fs / 32;   // owner 14 Dec: Swiss flag as the 2nd proof line (official 32-unit grid: arms 6 wide, 20 long)
+    if (name === 'IQAir') { const fs = .036 * px, fx = x, fy = (.765 + .05) * VS * px - fs * .86, a = fs / 32;   // owner 14 Dec: Swiss flag as the 2nd proof line (official 32-unit grid: arms 6 wide, 20 long)
       g.fillStyle = '#DA291C'; g.fillRect(fx, fy, fs, fs); g.fillStyle = '#ffffff'; g.fillRect(fx + 13 * a, fy + 6 * a, 6 * a, 20 * a); g.fillRect(fx + 6 * a, fy + 13 * a, 20 * a, 6 * a); }
     g.textAlign = 'left';
   });
@@ -357,9 +357,9 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
     g.font = `600 ${px}px ${SANS}`; const fN = Math.min(.14 * px, colW / g.measureText('25 million+').width * px), cap = fN * .71, fL = .062 * px, l1 = fN * .62, l2 = fL * 1.22;
     const top = (.0904 * VS - .13 * .71) * px, bot = (.765 + .05) * VS * px, blk = cap + l1 + l2, gap = (bot - top - 3 * blk) / 2;
     [['40+', 'years of', 'expertise'], ['15,000+', 'homes and', 'offices'], ['25 million+', 'sq ft of', 'clean air']].forEach(([n, a, b], i) => {
-      const y = top + i * (blk + gap) + cap; g.textAlign = 'center';
-      g.fillStyle = '#ffffff'; g.font = `600 ${fN}px ${SANS}`; g.fillText(n, nx, y);
-      g.fillStyle = '#9fd8ea'; g.font = `500 ${fL}px ${SANS}`; g.fillText(a, nx, y + l1); g.fillText(b, nx, y + l1 + l2); g.textAlign = 'left'; }); }
+      const y = top + i * (blk + gap) + cap; g.textAlign = 'left'; g.font = `600 ${fN}px ${SANS}`; const nl = nx - g.measureText('25 million+').width / 2;   // owner 14 Dec: numbers left-aligned on one edge, group kept in place
+      g.fillStyle = '#ffffff'; g.font = `600 ${fN}px ${SANS}`; g.fillText(n, nl, y);
+      g.fillStyle = '#9fd8ea'; g.font = `500 ${fL}px ${SANS}`; g.fillText(a, nl, y + l1); g.fillText(b, nl, y + l1 + l2); g.textAlign = 'left'; }); }
 });
 plane(HW, HH, printMat(histTex), 2.449, HY + HH / 2, (HZ0 + HZ1) / 2, -Math.PI / 2);
 ELEV.push({ src: () => histTex.image, z: (HZ0 + HZ1) / 2, y: HY + HH / 2, w: HW, h: HH });
