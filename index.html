@@ -914,14 +914,14 @@ ipadStand(-0.85, 2.2, -0.25, 'Book a free site visit', ['Tell us your project', 
     const fT = face(FW, FH, (c, W, Hh, u) => { const X = .035 * u;
       c.fillStyle = '#34c6e8'; c.font = `600 ${.02 * u}px ${SANS}`; c.letterSpacing = `${.003 * u}px`; c.fillText('INSIDE VAAYOO PRO1', X, .065 * u); c.letterSpacing = '0px';
       c.fillStyle = '#ffffff'; c.font = `700 ${.05 * u}px ${SANS}`; c.fillText('360° Protection', X, .125 * u, FW * u - 2 * X);   // owner 14 Dec
-      c.fillStyle = '#e6eef1'; c.font = `500 ${.019 * u}px ${SANS}`; ['Engineering air for maximum efficiency.', 'Engineering clean air to achieve single-digit PM 2.5.'].forEach((t, k) => c.fillText(t, X, .162 * u + k * .027 * u, FW * u - 2 * X));
+      c.fillStyle = '#e6eef1'; c.font = `500 ${.019 * u}px ${SANS}`; ['Engineering clean air to achieve single-digit PM 2.5.'].forEach((t, k) => c.fillText(t, X, .165 * u + k * .027 * u, FW * u - 2 * X));   // owner 14 Dec: first line removed
       const im = IMG.nestStackClean, iw = FW * u - .02 * u, ih = iw * im.height / im.width, I0 = .2 * u, P = (x, y) => [.01 * u + x * iw / im.width, I0 + y * ih / im.height]; c.drawImage(im, .01 * u, I0, iw, ih);
       { const fs = 104 * iw / im.width; c.font = `500 ${fs}px ${SANS}`; c.strokeStyle = '#ffffff'; c.lineWidth = .0012 * u;   // owner 14 Dec: 5 filters + fan, labels as live text (air flows bottom to top)
-        [[[1780, 1175], 1230, ['German fan', '(energy-efficient)']], [[2063, 1684], 1680, ['HEPA filter 2']], [[2089, 2035], 2000, ['Gas & odour filter', '(chemical filter)']], [[2101, 2457], 2360, ['Fine filter', '(HEPA filter 1)']], [[2035, 2640], 2690, ['Medium filter']], [[2089, 2757], 2950, ['Pre-filter', '(washable)']]].forEach(([[dx, dy], ty, ls]) => {
+        [[[1780, 1175], 1230, ['German fan', '(energy-efficient)']], [[2063, 1684], 1680, ['HEPA filter']], [[2089, 2035], 2000, ['Gas & odour filter', '(chemical filter)']], [[2101, 2457], 2430, ['Fine filter']], [[2035, 2640], 2690, ['Medium filter']], [[2089, 2757], 2950, ['Pre-filter', '(washable)']]].forEach(([[dx, dy], ty, ls]) => {
           const [ax, ay] = P(dx, dy), [bx] = P(2215, 0), [cx, cy] = P(2290, ty - 40); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, ay); c.lineTo(cx, cy); c.stroke();
           c.fillStyle = '#ffffff'; c.beginPath(); c.arc(ax, ay, .0035 * u, 0, 2 * Math.PI); c.closePath(); c.fill();
           ls.forEach((t, k) => { const [tx, tyy] = P(2330, ty + 60 + k * 125); c.fillText(t, tx, tyy, iw * 990 / im.width); }); }); }
-      c.fillStyle = '#9fd8ea'; c.font = `500 ${.02 * u}px ${SANS}`; ['Custom solutions, personalised to your space,', 'its size and how you use it.'].forEach((t, k) => c.fillText(t, X, I0 + ih + .045 * u + k * .028 * u, FW * u - 2 * X)); });   // owner 14 Dec
+      c.fillStyle = '#9fd8ea'; c.font = `500 ${.02 * u}px ${SANS}`; ['Custom solutions personalised to your space,', 'your floor plan / architecture', 'and your utilisation.'].forEach((t, k) => c.fillText(t, X, I0 + ih + .045 * u + k * .028 * u, FW * u - 2 * X)); });   // owner 14 Dec
     plane(FW, FH, printMat(fT), 0, .45, .2025, 0, g);
     // RIGHT: BE-NEST (BE NEST Filter sheet)
     const nT = face(SW2, FH, (c, W, Hh, u) => { const X = .03 * u, M = SW2 * u - 2 * X;
@@ -936,19 +936,22 @@ ipadStand(-0.85, 2.2, -0.25, 'Book a free site visit', ['Tell us your project', 
     const aT = face(SW2, FH, (c, W, Hh, u) => { const X = .03 * u, M = SW2 * u - 2 * X;
       head(c, u, X, .07 * u, 'FOR DEVELOPERS', 'BE-APS', 'Centralised Air Purification System', M);
       c.fillStyle = '#ffffff'; c.font = `600 ${.03 * u}px ${SANS}`; ['Clean air for the', 'whole building.'].forEach((t, k) => c.fillText(t, X, .27 * u + k * .038 * u, M));
-      bullets(c, u, X, .39 * u, ['Designed with your MEP team,|drawings to commissioning', 'New builds or retrofit into|existing buildings', 'Ceiling-suspended or|floor-mounted, out of sight', '99%+ single-pass efficiency', 'Passive filtration: no ozone,|no by-products', 'Tested before and after,|then monitored live'], M - .022 * u, .021, .068);
-      c.fillStyle = '#9fd8ea'; c.font = `500 ${.018 * u}px ${SANS}`; ['Hotels · offices · schools', 'gyms · clinics · homes'].forEach((t, k) => c.fillText(t, X, .82 * u + k * .026 * u, M)); });
+      { const CW = .168 * u, BX = X, RX = X + CW + .022 * u, RW = M - CW - .022 * u, y0 = .395 * u, bh = .044 * u, ag = .0125 * u;   // owner 14 Dec: our 7-step process as a vertical flowchart (BE Central APS p4) + benefits on the right
+        c.fillStyle = '#34c6e8'; c.font = `600 ${.015 * u}px ${SANS}`; c.letterSpacing = `${.002 * u}px`; c.fillText('OUR PROCESS', BX, y0 - .016 * u); c.fillText('WHAT YOU GET', RX, y0 - .016 * u); c.letterSpacing = '0px';
+        [['Study & design'], ['End-user', 'discussion'], ['Pre-testing'], ['Proposal'], ['Install &', 'commission'], ['Post-testing &', 'live monitoring'], ['AMC']].forEach((ls, i) => {
+          const by = y0 + i * (bh + ag); c.strokeStyle = 'rgba(52,198,232,.9)'; c.lineWidth = .0012 * u; c.beginPath(); c.roundRect(BX, by, CW, bh, .006 * u); c.stroke();
+          c.fillStyle = '#34c6e8'; c.font = `700 ${.014 * u}px ${SANS}`; c.fillText(String(i + 1), BX + .008 * u, by + bh / 2 + .005 * u);
+          c.fillStyle = '#ffffff'; c.font = `500 ${.0145 * u}px ${SANS}`; ls.forEach((t, k) => c.fillText(t, BX + .026 * u, by + bh / 2 + .005 * u + (k - (ls.length - 1) / 2) * .0175 * u, CW - .032 * u));
+          if (i < 6) { const ax = BX + CW / 2, ay = by + bh + .001 * u; c.fillStyle = '#34c6e8'; c.fillRect(ax - .0006 * u, ay, .0012 * u, ag - .005 * u); c.beginPath(); c.moveTo(ax - .004 * u, ay + ag - .006 * u); c.lineTo(ax + .004 * u, ay + ag - .006 * u); c.lineTo(ax, ay + ag - .001 * u); c.closePath(); c.fill(); } });
+        bullets(c, u, RX, y0 + .012 * u, ['Retrofits into|existing|buildings', 'Dehumidification', 'Temperature|control', 'Multi-layer|filtration: a|series of filters', 'Fresh air in,|CO₂ down', 'Hidden: ceiling|or floor', 'No ozone, no|by-products'], RW - .02 * u, .0165, .062); }
+      c.fillStyle = '#9fd8ea'; c.font = `500 ${.018 * u}px ${SANS}`; ['Hotels · offices · schools', 'gyms · clinics · homes'].forEach((t, k) => c.fillText(t, X, .835 * u + k * .026 * u, M)); });
     plane(SW2, FH, printMat(aT), -.2525, .45, 0, -Math.PI / 2, g);
     // BACK: Pollution Kavach (brochure p12–13)
-    const kT = face(FW, FH, (c, W, Hh, u) => { const X = .035 * u, M = FW * u - 2 * X;
-      c.fillStyle = '#9fd8ea'; c.font = `500 ${.017 * u}px ${SANS}`; c.fillText('The complete protection ecosystem for your indoor air', X, .065 * u, M);
-      c.fillStyle = '#ffffff'; c.font = `700 ${.052 * u}px ${SANS}`; c.fillText('POLLUTION KAVACH', X, .125 * u, M); c.fillStyle = CY; c.fillRect(X, .145 * u, .06 * u, .004 * u);
-      [['24×7 MONITORING', 'Always aware of what’s happening in your air.'], ['REAL-TIME AIR QUALITY', 'Stay informed about key air-quality parameters.'], ['REMOTE DIAGNOSTICS', 'Experts assess system performance.'],
-       ['PREDICTIVE ALERTS', 'Know before a small issue becomes a bigger one.'], ['EXPERT AIRCARE', 'Supervised by a dedicated air-quality support team.']].forEach(([t, d], i) => { const y = .2 * u + i * .062 * u;
-        c.fillStyle = '#34c6e8'; c.font = `700 ${.02 * u}px ${SANS}`; c.fillText(t, X, y, M); c.fillStyle = '#e6eef1'; c.font = `500 ${.019 * u}px ${SANS}`; c.fillText(d, X, y + .026 * u, M); });
-      const im = IMG.kavArt, iw = M, ih = iw * im.height / im.width, iy = .52 * u; c.drawImage(im, X, iy, iw, ih);
-      c.fillStyle = '#e6eef1'; c.font = `500 ${.019 * u}px ${SANS}`;
-      ['We continuously monitor your indoor air, purify', 'airborne pollutants and connect you to expert', 'support, creating an always-on layer of', 'protection for your space.'].forEach((t, k) => c.fillText(t, X, iy + ih + .045 * u + k * .026 * u, M)); });
+    const kT = face(FW, FH, (c, W, Hh, u) => { const X = .035 * u, M = FW * u - 2 * X;   // owner 14 Dec: title + 5 points only (no sub line, picture, rule or paragraph), spread over the full face
+      c.fillStyle = '#ffffff'; c.font = `700 ${.062 * u}px ${SANS}`; c.fillText('POLLUTION', X, .115 * u, M); c.fillText('KAVACH', X, .178 * u, M); c.fillStyle = CY; c.fillRect(X, .205 * u, .06 * u, .004 * u);
+      [['24×7 MONITORING', 'Always aware of what’s|happening in your air.'], ['REAL-TIME AIR QUALITY', 'Stay informed about key|air-quality parameters.'], ['REMOTE DIAGNOSTICS', 'Experts assess system|performance.'],
+       ['PREDICTIVE ALERTS', 'Know before a small issue|becomes a bigger one.'], ['EXPERT AIRCARE', 'Supervised by a dedicated|air-quality support team.']].forEach(([t, d], i) => { const y = .3 * u + i * .122 * u;
+        c.fillStyle = '#34c6e8'; c.font = `700 ${.026 * u}px ${SANS}`; c.fillText(t, X, y, M); c.fillStyle = '#e6eef1'; c.font = `500 ${.022 * u}px ${SANS}`; d.split('|').forEach((l, k) => c.fillText(l, X, y + .034 * u + k * .029 * u, M)); }); });
     plane(FW, FH, printMat(kT), 0, .45, -.2025, Math.PI, g); }
   const glow = box(.46, .012, .36, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbdf3ff, emissiveIntensity: 1.2 }), 0, .936, 0, g);
   const pleatTex = d => canvasTex(300, 450, (c, w, h) => { const cl = [243, 241, 234], dk = [59, 50, 41];
