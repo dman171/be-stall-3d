@@ -727,11 +727,12 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
 {
   const g = new THREE.Group(); g.position.set(-0.69, F, -2.12); scene.add(g);   // beside the glass cabin, facing the front aisle
   const PH = .762;   // fabricator: H 762 × 612 × 905; owner 14 Dec: SIDEWAYS — the 905 side faces the aisle; lit on 3 sides, back against the glass cabin
-  lightbox(.905, PH, .612, { front: (c, W, Hh, u) => { const im = IMG.logoVYMAX, lw = W * .66, lh = lw * im.height / im.width;
+  const maxFace = (c, W, Hh, u) => { const im = IMG.logoVYMAX, lw = W * .66, lh = lw * im.height / im.width;
       c.drawImage(im, (W - lw) / 2, Hh * .4 + .06 * u - lh, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
-      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .14 * u, W * .9);
-      { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } },   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
-    left: 'lit', right: 'lit' }, g);
+      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .14 * u, W - .12 * u);
+      { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } };
+  lightbox(.905, PH, .612, { front: maxFace,   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
+    left: maxFace, right: maxFace }, g);   // owner 14 Dec: sides carry the same logo + line as the front
   const mW = .88, mH = .45, mD = .58;   // MAX unit size still to confirm (fits the 905 × 612 top)
   const mg = new THREE.Group(); mg.position.set(0, PH, 0); mg.rotation.y = 0; g.add(mg);   // long side across the front, like the podium
   box(mW, mH, mD, M(0xf1efe8, { roughness: .5 }), 0, mH / 2, 0, mg);
