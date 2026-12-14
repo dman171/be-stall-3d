@@ -427,9 +427,9 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
   // podium front (owner 14 Dec): print 622 × 600 mm on the 682-wide face; 2 px per mm
   const FW = PW - .06, FH = .60, pf = canvasTex(Math.round(FW * 2000), Math.round(FH * 2000), (c, w, h) => { const u = w / FW, L = .05 * u;   // 14 Dec audit: 50 mm margins all round, nothing squeezed
     c.textBaseline = 'alphabetic';
-    c.fillStyle = '#ffffff'; c.font = `300 ${.085 * u}px ${SANS}`; c.fillText('VaaYoo', L, .1 * u); const x = L + c.measureText('VaaYoo ').width;
-    c.fillStyle = '#34c6e8'; c.font = `600 ${.085 * u}px ${SANS}`; c.fillText('PRO1', x, .1 * u);
-    c.fillStyle = '#ffffff'; c.font = `500 ${.029 * u}px ${SANS}`; c.fillText('Filtered fresh air for the whole home.', L, .16 * u);
+    c.fillStyle = '#ffffff'; c.font = `300 ${.085 * u}px ${SANS}`; c.fillText('VaaYoo', L, .113 * u); const x = L + c.measureText('VaaYoo ').width;
+    c.fillStyle = '#34c6e8'; c.font = `600 ${.085 * u}px ${SANS}`; c.fillText('PRO1', x, .113 * u);   /* audit 14 Dec: title cap top inside the 50 mm margin */
+    c.fillStyle = '#ffffff'; c.font = `500 ${.029 * u}px ${SANS}`; c.fillText('Filtered fresh air for the whole home.', L, .165 * u);
     c.fillStyle = '#c7d6db'; c.font = `500 ${.027 * u}px ${SANS}`;
     ['No indoor space', 'Fitted on the balcony or utility', 'One wall opening, no ducts', 'HEPA + gas & VOC filters · app control'].forEach((l, i) => {   // owner 14 Dec bullets
       c.fillStyle = '#34c6e8'; c.fillRect(L, (.208 + i * .042) * u - .011 * u, .011 * u, .011 * u); c.fillStyle = '#c7d6db'; c.fillText(l, L + .026 * u, (.208 + i * .042) * u, w - 2 * L - .03 * u); });
