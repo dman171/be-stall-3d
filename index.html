@@ -334,7 +334,7 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   cols.forEach(([name, tag, body, proof], i) => {
     const x = G0 * px + i * colW + colW / 2; g.textAlign = 'center';
     g.fillStyle = '#34c6e8'; g.font = `600 ${ns * px}px ${SANS}`; g.fillText(name, x, .385 * VS * px);   // owner 14 Dec: new tags + up to 4 body lines; rows tightened
-    g.fillStyle = '#9fd8ea'; g.font = `600 ${.036 * px}px ${SANS}`; g.fillText(tag, x, .44 * VS * px, inner);
+    g.fillStyle = '#9fd8ea'; g.font = `600 ${.036 * px}px ${SANS}`; g.fillText(tag, x, .452 * VS * px, inner);   /* audit: more air between name and tag */
     g.fillStyle = '#e6eef1'; g.font = `500 ${.047 * px}px ${SANS}`;
     body.split('|').forEach((l, k) => g.fillText(l, x, (.538 + k * .054) * VS * px, inner));   // owner 14 Dec: more space under the tags   // hand-set line breaks
     g.fillStyle = 'rgba(52,198,232,.55)'; g.fillRect(x - .02 * px, (.765 * VS - .039 * .71 - .025) * px, .04 * px, .003 * px);   // review 4: short rule so the gaps above read as planned
@@ -445,7 +445,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
       const s2 = Math.min(W, Hh); c.drawImage(IMG.indiaMap, (W - s2) / 2, (Hh - s2) / 2, s2, s2); });
     plane(PD - .016, bh, printMat(mt), -(PW / 2 + .002), PH / 2, 0, -Math.PI / 2, g);   // owner 14 Dec: map on the side next to the text face (faces into the stall)
     const litDraw = (c, W, Hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, Hh); const im = IMG.logoPRO1; let lw = W * .74, lh = lw * im.height / im.width; if (lh > Hh * .3) { lh = Hh * .3; lw = lh * im.width / im.height; }
-      lw = W * .56; lh = lw * im.height / im.width; c.drawImage(im, (W - lw) / 2, Hh * .2 - lh / 2, lw, lh); const qs = Hh * .4, qy = Hh * .34; c.imageSmoothingEnabled = false; c.drawImage(IMG.qrWeb, (W - qs) / 2, qy, qs, qs); c.imageSmoothingEnabled = true; c.fillStyle = '#17343c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `500 ${Hh * .062}px ${SANS}`; c.fillText('Visit myvaayoo.com', W / 2, qy + qs + Hh * .1, W * .84); };   // 14 Dec (owner): myvaayoo.com QR under the PRO1 logo   // owner 14 Dec: PRO1 logo + myvaayoo.com
+      lw = W * .56; lh = lw * im.height / im.width; c.drawImage(im, (W - lw) / 2, Hh * .2 - lh / 2, lw, lh); const qs = Hh * .4, qy = Hh * .34; c.imageSmoothingEnabled = false; c.drawImage(IMG.qrWeb, (W - qs) / 2, qy, qs, qs); c.imageSmoothingEnabled = true; c.fillStyle = '#17343c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `500 ${Hh * .062}px ${SANS}`; c.fillText('Visit MyVaaYoo.com', W / 2, qy + qs + Hh * .1, W * .84); };   // 14 Dec (owner): myvaayoo.com QR under the PRO1 logo   // owner 14 Dec: PRO1 logo + myvaayoo.com
     const ltS = canvasTex(Math.round((PD - .016) * 1500), Math.round((PH - .016) * 1500), litDraw), ltB = canvasTex(Math.round((PW - .016) * 1500), Math.round((PH - .016) * 1500), litDraw);
     plane(PD - .016, PH - .016, litMat(ltS), PW / 2 + .002, PH / 2, 0, Math.PI / 2, g); plane(PW - .016, PH - .016, litMat(ltB), 0, PH / 2, -PD / 2 - .002, Math.PI, g); }
   // the PRO1 itself: 534 (deep) × 505 (tall) × 368 (wide) mm; logo face to the front, outlet face to the right
@@ -469,7 +469,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
 // IQAir HealthPro 250 XE  (71 × 38 × 41 cm)
 {
   const g = new THREE.Group(); g.position.set(1.8, F, -0.25); g.rotation.y = FACE; scene.add(g);   // 14 Dec: 150 mm forward, clear of the deeper glass room
-  const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('HealthPro 250 XE', ['HyperHEPA filtration', 'Rooms up to 550 sq ft', '5-year warranty']), right: iqSwiss }, g);   // fabricator: H 457 × W 524 × D 554; owner 14 Dec: logos front + back, features one side, Swiss the other
+  const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('HealthPro 250 XE', ['HyperHEPA filtration', 'Rooms up to 450 sq ft', '5-year warranty']), right: iqSwiss }, g);   // fabricator: H 457 × W 524 × D 554; owner 14 Dec: logos front + back, features one side, Swiss the other
   const body = rbox(.38, .71, .41, .03, M(0xf1f2f2, { roughness: .35 }), 0, PH + .355, 0, g);
   plane(.38, .71, new THREE.MeshStandardMaterial({ map: imgTexture('hp'), roughness: .35 }), 0, PH + .355, .2051, 0, g);
   box(.3, .012, .3, M(0xb8bcc0, { roughness: .8 }), 0, PH + .71 + .002, 0, g);
@@ -477,7 +477,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
 // IQAir Atem X  (68.8 × 64 × 25.4 cm, on its die-cast stand)
 {
   const g = new THREE.Group(); g.position.set(1.95, F, 2.12); g.rotation.y = -0.42; scene.add(g);   // owner 14 Dec: swapped with the PRO1 podium
-  const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('Atem X', ['3 HyperHEPA filters', 'Rooms up to 900 sq ft', '5-year warranty']), right: iqSwiss }, g);   // same podium as the 250 XE; owner 14 Dec: up to 900 sq ft
+  const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('Atem X', ['3 HyperHEPA filters', 'Rooms up to 1,000 sq ft', '5-year warranty']), right: iqSwiss }, g);   // same podium as the 250 XE; owner 14 Dec: up to 900 sq ft
   const R = .32, D = .2, cy = PH + .688 - R;
   const grill = canvasTex(2048, 64, (c, W, Hh) => { c.fillStyle = '#f4f4f4'; c.fillRect(0, 0, W, Hh); c.fillStyle = '#c9cccf'; for (let x = 0; x < W; x += 8) c.fillRect(x, 0, 3, Hh); });
   const rim = new THREE.Mesh(new THREE.CylinderGeometry(R, R, D, 128, 1, true), new THREE.MeshStandardMaterial({ map: grill, roughness: .55, side: THREE.DoubleSide }));
@@ -727,9 +727,13 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
 {
   const g = new THREE.Group(); g.position.set(-0.69, F, -2.12); scene.add(g);   // beside the glass cabin, facing the front aisle
   const PH = .762;   // fabricator: H 762 × 612 × 905; owner 14 Dec: SIDEWAYS — the 905 side faces the aisle; lit on 3 sides, back against the glass cabin
-  const maxFace = (c, W, Hh, u) => { const im = IMG.logoVYMAX, lw = W * .66, lh = lw * im.height / im.width;
-      c.drawImage(im, (W - lw) / 2, Hh * .4 + .06 * u - lh, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
-      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; if (W / u > .8) c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .14 * u, W - .12 * u); else { c.fillText('Purifies · heats', W / 2, Hh * .4 + .14 * u); c.fillText('cools · dehumidifies', W / 2, Hh * .4 + .195 * u); }   // audit 14 Dec: two lines on the narrower side faces, no squeeze
+  let vyMaxG = null; const maxLogo = () => { if (vyMaxG) return vyMaxG; const im = IMG.logoVYMAX, o = document.createElement('canvas'); o.width = im.width; o.height = im.height;   // owner 14 Dec: 'MAX' in the leaf green #8CC63F
+    const x = o.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, o.width, o.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) if (a[i + 3] > 0 && a[i + 2] < 120 && a[i] + a[i + 1] + a[i + 2] < 450) { a[i] = 140; a[i + 1] = 198; a[i + 2] = 63; }
+    x.putImageData(d, 0, 0); return (vyMaxG = o); };
+  const maxFace = (c, W, Hh, u) => { const im = maxLogo(), lw = W * .66, lh = lw * im.height / im.width;
+      c.drawImage(im, (W - lw) / 2, Hh * .4 + .1 * u - lh, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
+      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; if (W / u > .8) c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .18 * u, W - .12 * u); else { c.fillText('Purifies · heats', W / 2, Hh * .4 + .18 * u); c.fillText('cools · dehumidifies', W / 2, Hh * .4 + .235 * u); }   /* audit 14 Dec: group 40 mm lower, balanced */   // audit 14 Dec: two lines on the narrower side faces, no squeeze
       { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } };
   lightbox(.905, PH, .612, { front: maxFace,   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
     left: maxFace, right: maxFace }, g);   // owner 14 Dec: sides carry the same logo + line as the front
