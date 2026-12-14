@@ -16,7 +16,7 @@
   #hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#7d8c97;font-size:12px}
   #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#00A8CC;font-size:15px;z-index:9;background:#eef1f3}
 </style>
-<script src="assets2.js?v=25"></script>
+<script src="assets2.js?v=30"></script>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
@@ -235,12 +235,11 @@ const aqiTV = canvasTex(1920, 1080, (c, w, h) => { c.fillStyle = '#0b1215'; c.fi
     c.fillStyle = col; c.font = `600 ${h * .22}px ${SANS}`; c.fillText(n, x, h * .6); c.font = `600 ${h * .045}px ${SANS}`; c.fillText('AQI · ' + t, x, h * .72); });
   c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(w * .66, h * .22, 3, h * .55);
   c.fillStyle = '#34c6e8'; c.font = `600 ${h * .06}px ${SANS}`; c.fillText('Same city. Same hour. Outdoors vs this room.', w / 2, h * .9); });
-// right TV (14 Dec): IQAir picture + 6 real estate slides, 7 s each
+// right TV (14 Dec): IQAir picture + 5 real estate slides, 7 s each (owner: no 'every home air-tested' claim)
 const RE_SLIDES = [
   ['YOUR BUYERS', '₹4 Cr+ homes. Sealed windows. Air that isn’t clean.', 'They check AQI apps every morning. Be the developer who answers it.'],
-  ['AFTER HANDOVER', 'New fit-outs give off formaldehyde for up to 18 months.', 'Paint, MDF and laminates. We clean the air and test it before the keys go out.'],
+  ['AFTER HANDOVER', 'New fit-outs give off formaldehyde for up to 18 months.', 'Paint, MDF and laminates. We clean the air in every room.'],
   ['IN YOUR SALES GALLERY', 'Show buyers the air, live.', 'A live air display in the lobby, already running at Air by Ahuja Residency, Delhi.'],
-  ['AT HANDOVER', 'Every home air-tested before the keys go out.', 'PM2.5, CO₂, formaldehyde and VOCs, measured with calibrated instruments.'],
   ['GREEN RATINGS', 'Points toward IGBC, LEED and WELL.', 'Indoor air quality credits, backed by real test data.'],
   ['TRUSTED AT INDIA’S FINEST ADDRESSES', 'DLF Camellias · The Crest · The Summit · DLF Pinnacle · The Icon · Capital Greens · Karma Lakelands', 'Homes in these residences breathe BreatheEasy clean air.'],
 ];
@@ -295,19 +294,23 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
     const want = (RWH / 2 + TVH / 2 - .127) * u; c.letterSpacing = '0px'; let fs = .1 * u; c.font = font(fs);   // owner 14 Dec: flush to the wall edge; runs from the TVs' bottom edge up to the top, not the full wall   // review 4: top stops at the 127 mm padding
     fs *= want / c.measureText(T).width; c.font = font(fs); const sp = 0, wt = c.measureText(T).width;
     c.save(); c.translate(W, .127 * u + wt); c.rotate(-Math.PI / 2); c.textBaseline = 'alphabetic';
-    c.fillStyle = 'rgba(159,216,234,.17)'; c.fillText(T, 0, 0); c.restore(); });
+    c.fillStyle = '#2e505a'; c.fillText(T, 0, 0); c.restore();
+    { const tb = (RWH / 2 + TVH / 2) * u, qs = .17 * u, cx = W / 2 - .01 * u; let y = tb + .07 * u; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.letterSpacing = '0px'; c.fillStyle = '#ffffff';   // 14 Dec (owner): Instagram QR under the TV line on the hashtag strip
+      c.font = `600 ${.03 * u}px ${SANS}`; c.fillText('Follow us', cx, y + .03 * u); c.fillText('on Instagram', cx, y + .068 * u); y += .095 * u;
+      c.fillStyle = '#ffffff'; c.fillRect(cx - qs / 2 - .012 * u, y, qs + .024 * u, qs + .024 * u); c.imageSmoothingEnabled = false; c.drawImage(IMG.qrInsta, cx - qs / 2, y + .012 * u, qs, qs); c.imageSmoothingEnabled = true; y += qs + .024 * u;
+      c.fillStyle = CY; c.font = `600 ${.027 * u}px ${SANS}`; c.fillText('@breatheeasylabs', cx, y + .045 * u, W - .02 * u); } });   // 14 Dec: solid colour for print (= 17% #9FD8EA on the teal)
   const zc = RZ1 - SW / 2, yc = F + SH / 2;
   ELEV.push({ src: () => t.image, z: zc, y: yc, w: SW, h: SH });
   plane(SW, SH, new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .8, depthWrite: false }), 2.4685, yc, zc, -Math.PI / 2); }
 // company history band above the TVs (printed vinyl on the wall)
-const STRIP = .279, HZ0 = RZ0 + PAD, HZ1 = RZ1 - STRIP, HW = HZ1 - HZ0, HY = F + RWH - 1.143, HH = F + RWH - PAD - HY;   // owner 14 Dec: 60 mm gap to the TVs, 127 mm at the wall top → 2.642 × 1.026 m. Was 0.889 (14 Dec: right 11" strip kept for MOUNTAIN FRESH AIR)
+const STRIP = .279, HZ0 = RZ0 + PAD, HZ1 = RZ1 - STRIP, HW = HZ1 - HZ0, HY = F + RWH - 1.143 + PAD, HH = F + RWH - PAD - HY;   // owner 14 Dec final: band = 45" zone less 5" padding top AND bottom (889 mm)   // owner 14 Dec: 60 mm gap to the TVs, 127 mm at the wall top → 2.642 × 1.026 m. Was 0.889 (14 Dec: right 11" strip kept for MOUNTAIN FRESH AIR)
 const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, Hh) => {
   const px = W / HW;                       // pixels per metre
   // faint ridge line along the bottom, the brand's mountain motif
   
   // 14 Dec (owner): sized for reading from the aisle. Band = 2794 × 889 mm (45" zone less 5" padding).
   // letter sizes (em): heading 120 mm, numbers 110, product names 68, body 50, sub/origin 42, proof 36, labels 34 mm
-  g.textBaseline = 'alphabetic'; g.translate(0, .045 * px); const VS = 1.14;   // 14 Dec: rows opened up into the taller band   // review 2: whole block 40 mm lower
+  g.textBaseline = 'alphabetic'; { const KS = .9; g.translate(W * (1 - KS) / 2, 0); g.scale(KS, KS); } g.translate(0, .045 * px); const VS = 1.14;   // owner 14 Dec final: whole block scaled to 90% to sit inside the 5" padding top and bottom   // 14 Dec: rows opened up into the taller band   // review 2: whole block 40 mm lower
   const LW = 1.9, G0 = .03, CX = (G0 + (LW - .07) / 2) * px;   // review 3: grid inset 30 mm left, 40 mm short of the divider   // review 2: columns 12 mm right
   g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.13 * px}px ${SANS}`; g.letterSpacing = `${.005 * px}px`; g.fillText('YOU DESIGN THE SPACE.', CX, .0904 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
   g.fillStyle = '#34c6e8'; g.font = `500 ${.066 * px}px ${SANS}`; g.letterSpacing = `${.003 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .1579 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';
@@ -422,27 +425,27 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
   backlight(PW, PH, PD, g);
   // podium front: name + offer + QR
   // podium front (owner 14 Dec): print 622 × 600 mm on the 682-wide face; 2 px per mm
-  const FW = PW - .06, FH = .60, pf = canvasTex(Math.round(FW * 2000), Math.round(FH * 2000), (c, w, h) => { const u = w / FW, L = .045 * u;
+  const FW = PW - .06, FH = .60, pf = canvasTex(Math.round(FW * 2000), Math.round(FH * 2000), (c, w, h) => { const u = w / FW, L = .05 * u;   // 14 Dec audit: 50 mm margins all round, nothing squeezed
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#ffffff'; c.font = `300 ${.085 * u}px ${SANS}`; c.fillText('VaaYoo', L, .1 * u); const x = L + c.measureText('VaaYoo ').width;
     c.fillStyle = '#34c6e8'; c.font = `600 ${.085 * u}px ${SANS}`; c.fillText('PRO1', x, .1 * u);
-    c.fillStyle = '#ffffff'; c.font = `500 ${.033 * u}px ${SANS}`; c.fillText('Filtered fresh air for the whole home.', L, .165 * u);
-    c.fillStyle = '#c7d6db'; c.font = `500 ${.029 * u}px ${SANS}`;
+    c.fillStyle = '#ffffff'; c.font = `500 ${.029 * u}px ${SANS}`; c.fillText('Filtered fresh air for the whole home.', L, .16 * u);
+    c.fillStyle = '#c7d6db'; c.font = `500 ${.027 * u}px ${SANS}`;
     ['No indoor space', 'Fitted on the balcony or utility', 'One wall opening, no ducts', 'HEPA + gas & VOC filters · app control'].forEach((l, i) => {   // owner 14 Dec bullets
-      c.fillStyle = '#34c6e8'; c.fillRect(L, (.212 + i * .044) * u - .012 * u, .012 * u, .012 * u); c.fillStyle = '#c7d6db'; c.fillText(l, L + .028 * u, (.212 + i * .044) * u, w - 2 * L - .03 * u); });
-    c.fillStyle = '#9fd8ea'; c.font = `italic 600 ${.029 * u}px ${SANS}`; c.fillText('Made in India · BIS & CE certified', L, .39 * u);   // owner 14 Dec
-    c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(L, .42 * u, w - 2 * L - .2 * u, 2);
-    const qs = .15 * u, qx = w - L - qs, qy = h - .03 * u - qs;   // real QR → site-visit form (same as the glass; lands in CRM)
+      c.fillStyle = '#34c6e8'; c.fillRect(L, (.208 + i * .042) * u - .011 * u, .011 * u, .011 * u); c.fillStyle = '#c7d6db'; c.fillText(l, L + .026 * u, (.208 + i * .042) * u, w - 2 * L - .03 * u); });
+    c.fillStyle = '#9fd8ea'; c.font = `italic 600 ${.027 * u}px ${SANS}`; c.fillText('Made in India · BIS & CE certified', L, .375 * u);   // owner 14 Dec
+    c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(L, .405 * u, w - 2 * L - .2 * u, 2);
+    const qs = .15 * u, qx = w - L - qs, qy = h - .05 * u - qs;   // real QR → site-visit form (same as the glass; lands in CRM)
     c.fillStyle = '#ffffff'; c.fillRect(qx - .008 * u, qy - .008 * u, qs + .016 * u, qs + .016 * u); c.drawImage(IMG.qrSite, qx, qy, qs, qs);
-    c.fillStyle = '#ffffff'; c.font = `600 ${.042 * u}px ${SANS}`; c.fillText('Book a free', L, .49 * u); c.fillText('site visit.', L, .54 * u);
-    c.fillStyle = '#9fd8ea'; c.font = `500 ${.03 * u}px ${SANS}`; c.fillText('Scan the QR  →', L, .585 * u); });
+    c.fillStyle = '#ffffff'; c.font = `600 ${.042 * u}px ${SANS}`; c.fillText('Book a free', L, .465 * u); c.fillText('site visit.', L, .513 * u);
+    c.fillStyle = '#9fd8ea'; c.font = `500 ${.03 * u}px ${SANS}`; c.fillText('Scan the QR  →', L, .55 * u); });
   plane(FW, FH, printMat(pf), 0, PH / 2, PD / 2 + .002, 0, g);
   // back (owner 14 Dec): the brochure's India AQI map page, edge to edge; left + right faces = lightbox (content to come)
   { const bw = PD - .016, bh = PH - .016, mt = canvasTex(Math.round(bw * 2000), Math.round(bh * 2000), (c, W, Hh) => { c.fillStyle = '#edecec'; c.fillRect(0, 0, W, Hh);
       const s2 = Math.min(W, Hh); c.drawImage(IMG.indiaMap, (W - s2) / 2, (Hh - s2) / 2, s2, s2); });
     plane(PD - .016, bh, printMat(mt), -(PW / 2 + .002), PH / 2, 0, -Math.PI / 2, g);   // owner 14 Dec: map on the side next to the text face (faces into the stall)
     const litDraw = (c, W, Hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, Hh); const im = IMG.logoPRO1; let lw = W * .74, lh = lw * im.height / im.width; if (lh > Hh * .3) { lh = Hh * .3; lw = lh * im.width / im.height; }
-      c.drawImage(im, (W - lw) / 2, Hh * .44 - lh / 2, lw, lh); c.fillStyle = '#17343c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `500 ${Hh * .075}px ${SANS}`; c.fillText('myvaayoo.com', W / 2, Hh * .44 + lh / 2 + Hh * .13, W * .8); };   // owner 14 Dec: PRO1 logo + myvaayoo.com
+      lw = W * .56; lh = lw * im.height / im.width; c.drawImage(im, (W - lw) / 2, Hh * .2 - lh / 2, lw, lh); const qs = Hh * .4, qy = Hh * .34; c.imageSmoothingEnabled = false; c.drawImage(IMG.qrWeb, (W - qs) / 2, qy, qs, qs); c.imageSmoothingEnabled = true; c.fillStyle = '#17343c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `500 ${Hh * .062}px ${SANS}`; c.fillText('Visit myvaayoo.com', W / 2, qy + qs + Hh * .1, W * .84); };   // 14 Dec (owner): myvaayoo.com QR under the PRO1 logo   // owner 14 Dec: PRO1 logo + myvaayoo.com
     const ltS = canvasTex(Math.round((PD - .016) * 1500), Math.round((PH - .016) * 1500), litDraw), ltB = canvasTex(Math.round((PW - .016) * 1500), Math.round((PH - .016) * 1500), litDraw);
     plane(PD - .016, PH - .016, litMat(ltS), PW / 2 + .002, PH / 2, 0, Math.PI / 2, g); plane(PW - .016, PH - .016, litMat(ltB), 0, PH / 2, -PD / 2 - .002, Math.PI, g); }
   // the PRO1 itself: 534 (deep) × 505 (tall) × 368 (wide) mm; logo face to the front, outlet face to the right
@@ -800,8 +803,8 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     c.fillStyle = 'rgba(159,216,234,.95)'; c.font = `600 ${.024 * u}px ${SANS}`; [[.45, .3], [.74, .3], [.97, .3]].forEach(([x, y]) => c.fillText('+', P(x), P(y + .015)));
     c.fillStyle = 'rgba(233,240,242,.8)'; c.font = `500 ${.019 * u}px ${SANS}`; c.textAlign = 'center';
     [['living', .45], ['bedroom', .74], ['bedroom', .97]].forEach(([n2, x]) => c.fillText(n2, P(x), P(.338)));
-    c.fillText('smoggy outside', P(.17), P(.305)); c.fillText('balcony', P(.17), P(.545));
-    c.fillStyle = '#34c6e8'; c.font = `600 ${.019 * u}px ${SANS}`; c.fillText('one wall opening ↗', P(.2125), P(.458)); c.textAlign = 'left';
+    c.fillText('smoggy outside', P(.17), P(.305)); c.save(); c.strokeStyle = 'rgb(48,68,72)'; c.lineWidth = .009 * u; c.lineJoin = 'round'; c.strokeText('balcony', P(.17), P(.545)); c.restore(); c.fillText('balcony', P(.17), P(.545));   // 14 Dec audit: halo keeps the railing bars off the letters
+    c.fillStyle = '#34c6e8'; c.font = `600 ${.019 * u}px ${SANS}`; c.fillText('one wall opening ↗', P(.181), P(.458)); c.textAlign = 'left';   // 14 Dec audit: ends before the wall line
     // copy (owner, 8 Dec: no ducts; one opening; positive pressure)
     c.fillStyle = '#c7d6db'; c.font = `500 ${.029 * u}px ${SANS}`;
     ['Fits your build: Assess → Design → Install → Certify.', 'One wall opening; positive pressure reaches every room.', 'We provide design, engineering, installation,', 'and post-sale support.'].forEach((l, i) => c.fillText(l, .07 * u, (.66 + i * .048) * u, .74 * u));   // owner 14 Dec: counter aisle copy, as given
@@ -817,10 +820,10 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     c.fillStyle = gr; c.fillRect(0, 0, w, h);
     const lg = c.createLinearGradient(0, .58 * u, 0, .9 * u); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,.95)'); c.fillStyle = lg; c.fillRect(.07 * u, .58 * u, .004 * u, .32 * u);
     // VaaYoo PRO1 logo, recoloured: black 'PRO' → white for the teal ground
-    { const im = IMG.logoPRO1, lh = .07 * u, lw = lh * im.width / im.height, o = document.createElement('canvas'); o.width = Math.round(lw); o.height = Math.round(lh);
+    { const im = IMG.logoPRO1, lh = .07 * u, lw = lh * im.width / im.height, o = document.createElement('canvas'); o.width = im.width; o.height = im.height;   // 14 Dec: recolour at the logo's full resolution (was face size: 51 dpi in print)
       const x = o.getContext('2d'); x.drawImage(im, 0, 0, o.width, o.height); const d = x.getImageData(0, 0, o.width, o.height), a = d.data;
       for (let i = 0; i < a.length; i += 4) { const v = a[i] + a[i + 1] + a[i + 2]; if (v > 690) a[i + 3] = 0; else if (v < 300) { a[i] = a[i + 1] = a[i + 2] = 255; } }   // white box out, black PRO → white
-      x.putImageData(d, 0, 0); c.drawImage(o, .07 * u, .05 * u); }
+      x.putImageData(d, 0, 0); c.drawImage(o, .07 * u, .05 * u, lw, lh); }
     c.textBaseline = 'alphabetic'; c.fillStyle = '#ffffff';
     let fs = .3 * u; c.font = `300 ${fs}px ${HL}`; fs *= (.6 * u) / c.measureText('VAAYOO').width; c.font = `300 ${fs}px ${HL}`;
     const X = .06 * u; c.fillText('VAAYOO', X, .14 * u + fs * .72); const yP = .14 * u + fs * 1.62;
@@ -828,7 +831,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     c.fillStyle = '#ffffff'; c.font = `300 ${.046 * u}px ${HL}`; const sx = X + wp + w1 + .05 * u;
     [['No floor', 'footprint.'], ['No indoor', 'ducting.'], ['Easy', 'installation.']].forEach((ls, i) => ls.forEach((l, k) => c.fillText(l, sx, yP - fs * .68 + .02 * u + i * .135 * u + k * .052 * u)));
     c.font = `700 ${.056 * u}px ${HL}`; c.fillText('Suitable for', .1 * u, .76 * u); c.fillText('all spaces', .1 * u, .822 * u);
-    c.font = `400 ${.032 * u}px ${HL}`; c.fillText('Up to 1500 Sq. Ft.', .1 * u, .87 * u); });
+    c.font = `400 ${.032 * u}px ${HL}`; c.fillText('Up to 1,500 sq ft', .1 * u, .87 * u); });
   plane(1.15, .92, printMat(ct), -2.503, F + .5, -1.9, -Math.PI / 2);
   plane(.98, .92, printMat(ct2), -2.0, F + .5, -1.298, 0);   // spans long arm end + return arm (x −2.5 … −1.5)
   // tablet running the VaaYoo app
@@ -914,7 +917,8 @@ ipadStand(-0.85, 2.2, -0.25, 'Book a free site visit', ['Tell us your project', 
       c.fillStyle = '#34c6e8'; c.font = `600 ${.022 * u}px ${SANS}`; c.letterSpacing = `${.003 * u}px`; c.fillText('INSIDE VAAYOO PRO1', X, .1 * u); c.letterSpacing = '0px';
       c.fillStyle = '#ffffff'; c.font = `700 ${.062 * u}px ${SANS}`; c.fillText('360° Protection', X, .168 * u, M);
       c.fillStyle = '#e6eef1'; c.font = `500 ${.022 * u}px ${SANS}`; c.fillText('Engineering clean air to achieve single-digit PM 2.5.', X, .207 * u, M);
-      const im = IMG.nestStackClean, SW = 2300, ih = .41 * u, iw = ih * SW / im.height, I0 = .245 * u, IX = .07 * u, sc = ih / im.height; c.drawImage(im, 0, 0, SW, im.height, IX, I0, iw, ih);   // stack only (left 2300 px of the picture)
+      const im = IMG.nestStackCrop, SW = im.width, ih = .41 * u, iw = ih * SW / im.height, I0 = .245 * u, IX = .07 * u, sc = ih / im.height; c.drawImage(im, IX, I0, iw, ih);   // pre-cropped (left 2300 px) so the print keeps full resolution   // stack only (left 2300 px of the picture)
+      [[I0 + ih * .9, I0 + ih + 1, 0, 1], [I0 - 1, I0 + ih * .08, 1, 0]].forEach(([g0, g1, a0, a1]) => { const gr = c.createLinearGradient(0, g0, 0, g1); gr.addColorStop(0, `rgba(23,52,60,${a0})`); gr.addColorStop(1, `rgba(23,52,60,${a1})`); c.fillStyle = gr; c.fillRect(IX - 1, g0, iw + 2, g1 - g0); });   // 14 Dec audit: soft top and bottom edges (no hard cut through the pre-filter / beam)
       { const R = IX + iw, fs = .018 * u; c.font = `500 ${fs}px ${SANS}`; c.strokeStyle = '#ffffff'; c.lineWidth = .0012 * u;   // 5 filters + fan (air flows bottom to top)
         [[[1780, 1175], 1230, ['German fan', '(energy-efficient)']], [[2063, 1684], 1680, ['HEPA filter']], [[2089, 2035], 2000, ['Gas & odour filter', '(chemical filter)']], [[2101, 2457], 2430, ['Fine filter']], [[2035, 2640], 2690, ['Medium filter']], [[2089, 2757], 2950, ['Pre-filter', '(washable)']]].forEach(([[dx, dy], ty, ls]) => {
           const ax = IX + dx * sc, ay = I0 + dy * sc, ly = I0 + ty * sc; c.beginPath(); c.moveTo(ax, ay); c.lineTo(R + .006 * u, ay); c.lineTo(R + .022 * u, ly - .006 * u); c.stroke();
@@ -1062,6 +1066,13 @@ document.getElementById('shot').onclick = () => {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); onResize();
 };
 window.__s = { camera, controls, scene, THREE, renderer, composer };
+{ const km = new URLSearchParams(location.search).get('km');   // 14 Dec: component key map: numbered markers that match the print PDF numbers
+  if (km) { const pts = JSON.parse(atob(km)), ov = document.createElement('canvas'); ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:50'; document.body.appendChild(ov);
+    const draw = () => { ov.width = innerWidth; ov.height = innerHeight; const g = ov.getContext('2d'), v = new THREE.Vector3(), r = Math.max(15, innerHeight * .022);
+      pts.forEach(([n, x, y, z, nx, nz]) => { if (nx !== undefined && (camera.position.x - x) * nx + (camera.position.z - z) * nz <= 0) return; v.set(x, y, z).project(camera); if (v.z > 1) return;
+        const sx = (v.x + 1) / 2 * innerWidth, sy = (1 - v.y) / 2 * innerHeight; g.beginPath(); g.arc(sx, sy, r, 0, 2 * Math.PI); g.fillStyle = '#e8312b'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.stroke();
+        g.fillStyle = '#ffffff'; g.font = `700 ${r * 1.05}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n).padStart(2, '0'), sx, sy + r * .05); }); requestAnimationFrame(draw); };
+    requestAnimationFrame(draw); } }
 // ?sheet=1: put every printed text panel into the page as images (used to build the approval sheet)
 if (new URLSearchParams(location.search).get('sheet')) (window.__textCanvases || []).forEach((o, i) => { const im = document.createElement('img');
   im.id = 'tex-' + i; im.dataset.words = o.words.join(' | '); im.src = o.c.toDataURL('image/png'); im.style.display = 'none'; document.body.appendChild(im); });
