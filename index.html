@@ -213,7 +213,7 @@ const tealMat = M(TEAL, { roughness: .85 });
 const ZONE = 1.143;   // owner: 45" (1143 mm) of wall above the TVs and 45" below; TVs sit in the 30" between
 const RW = 3.048, RWH = 3.048, RZ0 = -1.0, RZ1 = RZ0 + RW, RZC = (RZ0 + RZ1) / 2, PAD = .127;   // 5" padding around all graphics
 box(.02, RWH, RW, tealMat, 2.49, F + RWH / 2, RZC);
-box(.02, RWH, 2.5 - RZ1, tealMat, 2.49, F + RWH / 2, (RZ1 + 2.5) / 2);   // 14 Dec (owner): no white strip: plain teal panel (452 mm, NO graphics) from the 10 ft wall end to the stall front; the 10 ft artwork is unchanged   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
+box(.02, H + F, 2.56 - RZ1, tealMat, 2.49, (H + F) / 2, (RZ1 + 2.56) / 2);   // covers the shell to its teal end cap, full height (no white sliver)   // 14 Dec (owner): no white strip: plain teal panel (452 mm, NO graphics) from the 10 ft wall end to the stall front; the 10 ft artwork is unchanged   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
 // oak fascia band along the top of the right wall, with downlights
 box(.4, .58, RW, oak(1, 4, Math.PI / 2), 2.5 - .2, F + RWH + .29, RZC);   // oak header sits ON the 10 ft wall: 3.048–3.628 m (12 ft limit 3.658 m)
 function downlight(x, y, z, intensity = 6, angle = .55) {
