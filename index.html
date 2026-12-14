@@ -314,8 +314,8 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   g.fillStyle = '#b9ccd3'; g.font = `500 ${.046 * px}px ${SANS}`;
   { const fs = .046 * px, y = .2263 * VS * px, R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
     const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
-    const tw = seg.reduce((a, [t, f]) => { g.font = f; return a + g.measureText(t).width; }, 0); let x = CX - tw / 2; g.textAlign = 'left';
-    seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; const lead = t.startsWith(' ') ? g.measureText(' ').width : 0; g.fillText(t.trim(), x + lead, y + dy); x += g.measureText(t).width; }); g.textAlign = 'center'; }   // spaces as measured steps, not glyphs (the PDF export drops edge spaces)
+    const mc = document.createElement('canvas').getContext('2d'), mw = (t, f) => { mc.font = f; mc.letterSpacing = '0px'; return mc.measureText(t).width; }; const tw = seg.reduce((a, [t, f]) => a + mw(t, f), 0); let x = CX - tw / 2; g.textAlign = 'left'; g.letterSpacing = '0px';
+    seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; const lead = t.startsWith(' ') ? mw(' ', f) : 0; g.fillText(t.trim(), x + lead, y + dy); x += mw(t, f); }); g.textAlign = 'center'; }   // spaces as measured steps, not glyphs (the PDF export drops edge spaces)
   g.fillStyle = '#9fd8ea'; g.font = `italic 500 ${.046 * px}px ${SANS}`;   // origin line (owner, 14 Dec: 'India's healthiest')
   g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .2789 * VS * px, (LW - .03) * px);
   const cols = [   // order + copy per owner, 14 Dec
