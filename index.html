@@ -204,14 +204,14 @@ box(T, H + F, 5.1, wallWhite, 2.5 + T / 2, (H + F) / 2, 0);           // right w
 box(.014, H + F, T + .01, M(TEAL), -2.557, (H + F) / 2, -2.5 - T / 2); box(T + .01, H + F, .014, M(TEAL), 2.5 + T / 2, (H + F) / 2, 2.557);   // teal caps on the open wall ends
 
 // ---------------- layout ----------------
-const GX = -0.1, GZA = -1.45, GFX = 0.7, GFZ = -1.0;   // glass room
+const GX = -0.1, GZA = -0.998, GFX = 0.7, GFZ = 2.5 - 3.048;   // glass room   // 14 Dec (owner): room ~2 m deep (1.952), so it + the 10 ft wall fill the 5 m side exactly
 const PZ = -1.44;                                      // pergola front beam
 
 // ---------------- right wall: logo, history, TVs, IQAir ----------------
 const tealMat = M(TEAL, { roughness: .85 });
 // 14 Dec (owner): the TV wall is 10 ft × 10 ft (3048 × 3048 mm); TVs centred, 11" (279 mm) gaps left / between / right
 const ZONE = 1.143;   // owner: 45" (1143 mm) of wall above the TVs and 45" below; TVs sit in the 30" between
-const RW = 3.048, RWH = 3.048, RZ0 = -1.0, RZ1 = RZ0 + RW, RZC = (RZ0 + RZ1) / 2, PAD = .127;   // 5" padding around all graphics
+const RW = 3.048, RWH = 3.048, RZ0 = GFZ, RZ1 = RZ0 + RW, RZC = (RZ0 + RZ1) / 2, PAD = .127;   // 5" padding around all graphics
 box(.02, RWH, RW, tealMat, 2.49, F + RWH / 2, RZC);
 box(.02, H + F, 2.56 - RZ1, tealMat, 2.49, (H + F) / 2, (RZ1 + 2.56) / 2);   // covers the shell to its teal end cap, full height (no white sliver)   // 14 Dec (owner): no white strip: plain teal panel (452 mm, NO graphics) from the 10 ft wall end to the stall front; the 10 ft artwork is unchanged   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
 // oak fascia band along the top of the right wall, with downlights
@@ -277,8 +277,8 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
     c.fillStyle = '#ffffff'; c.font = `italic 400 ${.07 * u}px ${SANS}`; c.fillText('Making a difference in people’s health and well-being', W / 2, .14 * u, W * .98); });
   ELEV.push({ src: () => MT.image, z: (Z0 + Z1) / 2, y: ZT - .1, w: ZW, h: .2 });
   plane(ZW, .2, printMat(MT), 2.468, ZT - .1, (Z0 + Z1) / 2, -Math.PI / 2);
-  const SLOT = ZW / 4, BW = SLOT - .04, LY = ZT - .205, TOPY = ZT - .27, BH = TOPY - ZB - .035;   // review: 60 mm mission→labels, 40 mm labels→sketches
-  const HC0 = Math.min(BH, ...['sk_home', 'sk_offices', 'sk_schools', 'sk_hotels'].map(k => (SLOT - .07) * IMG[k].height / IMG[k].width)), HC = Math.min(BH, HC0 * 1.12), DROP = Math.min(.02, (BH - HC) / 2);   // review 4: sketches 12% larger   // leftover height split above/below the group   // owner 14 Dec: sketches were cramped → ≥100 mm clear between them   // review: one common height so all four end on one line   // 14 Dec: names ABOVE the sketches, in capitals
+  const SLOT = ZW / 4, BW = SLOT - .04, LY = ZT - .245, TOPY = ZT - .31,   /* owner 14 Dec: more space under the mission line */ BH = TOPY - ZB - .035;   // review: 60 mm mission→labels, 40 mm labels→sketches
+  const HC0 = Math.min(BH, ...['sk_home', 'sk_offices', 'sk_schools', 'sk_hotels'].map(k => (SLOT - .14) * IMG[k].height / IMG[k].width)), HC = Math.min(BH, HC0 * 1.12), DROP = Math.min(.02, (BH - HC) / 2);   // review 4: sketches 12% larger   // leftover height split above/below the group   // owner 14 Dec: sketches were cramped → ≥100 mm clear between them   // review: one common height so all four end on one line   // 14 Dec: names ABOVE the sketches, in capitals
   [['sk_home', 'HOMES'], ['sk_offices', 'OFFICES'], ['sk_schools', 'SCHOOLS'], ['sk_hotels', 'HOTELS']].forEach(([k, name], i) => {
     const z = Z0 + SLOT / 2 + i * SLOT, im = IMG[k], r = im.width / im.height;
     let h = HC, w = HC * r;
@@ -312,8 +312,8 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   // letter sizes (em): heading 120 mm, numbers 110, product names 68, body 50, sub/origin 42, proof 36, labels 34 mm
   g.textBaseline = 'alphabetic'; { const KS = .9; g.translate(W * (1 - KS) / 2, 0); g.scale(KS, KS); } g.translate(0, .045 * px); const VS = 1.14;   // owner 14 Dec final: whole block scaled to 90% to sit inside the 5" padding top and bottom   // 14 Dec: rows opened up into the taller band   // review 2: whole block 40 mm lower
   const LW = 1.9, G0 = .03, CX = (G0 + (LW - .07) / 2) * px;   // review 3: grid inset 30 mm left, 40 mm short of the divider   // review 2: columns 12 mm right
-  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.13 * px}px ${SANS}`; g.letterSpacing = `${.005 * px}px`; g.fillText('YOU DESIGN THE SPACE.', CX, .0904 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
-  g.fillStyle = '#34c6e8'; g.font = `500 ${.066 * px}px ${SANS}`; g.letterSpacing = `${.003 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .1579 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';
+  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.088 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('YOU DESIGN THE SPACE.', CX, .0636 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
+  g.fillStyle = '#34c6e8'; g.font = `600 ${.088 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .1548 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';   // owner 14 Dec: both heading lines the same size and weight
   g.fillStyle = '#b9ccd3'; g.font = `500 ${.046 * px}px ${SANS}`;
   { const fs = .046 * px, y = .2263 * VS * px, R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
     const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
@@ -435,7 +435,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
       c.fillStyle = '#34c6e8'; c.fillRect(L, (.208 + i * .042) * u - .011 * u, .011 * u, .011 * u); c.fillStyle = '#c7d6db'; c.fillText(l, L + .026 * u, (.208 + i * .042) * u, w - 2 * L - .03 * u); });
     c.fillStyle = '#9fd8ea'; c.font = `italic 600 ${.027 * u}px ${SANS}`; c.fillText('Made in India · BIS & CE certified', L, .375 * u);   // owner 14 Dec
     c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(L, .405 * u, w - 2 * L - .2 * u, 2);
-    const qs = .15 * u, qx = w - L - qs, qy = h - .05 * u - qs;   // real QR → site-visit form (same as the glass; lands in CRM)
+    const qs = .13 * u, qx = w - L - .008 * u - qs, qy = h - .058 * u - qs;   /* audit 14 Dec: white tile now inside the 50 mm margin, top below the divider */   // real QR → site-visit form (same as the glass; lands in CRM)
     c.fillStyle = '#ffffff'; c.fillRect(qx - .008 * u, qy - .008 * u, qs + .016 * u, qs + .016 * u); c.drawImage(IMG.qrSite, qx, qy, qs, qs);
     c.fillStyle = '#ffffff'; c.font = `600 ${.042 * u}px ${SANS}`; c.fillText('Book a free', L, .465 * u); c.fillText('site visit.', L, .513 * u);
     c.fillStyle = '#9fd8ea'; c.font = `500 ${.03 * u}px ${SANS}`; c.fillText('Scan the QR  →', L, .55 * u); });
@@ -468,7 +468,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
   const sp2 = new THREE.SpotLight(0xfff1dc, 3.5, 5, .45, .8, 1.4); sp2.position.set(2.3, F + H - .1, 1.2); sp2.target.position.set(2.0, F + 1.0, 2.0); scene.add(sp2, sp2.target); }
 // IQAir HealthPro 250 XE  (71 × 38 × 41 cm)
 {
-  const g = new THREE.Group(); g.position.set(1.8, F, -0.4); g.rotation.y = FACE; scene.add(g);
+  const g = new THREE.Group(); g.position.set(1.8, F, -0.25); g.rotation.y = FACE; scene.add(g);   // 14 Dec: 150 mm forward, clear of the deeper glass room
   const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('HealthPro 250 XE', ['HyperHEPA filtration', 'Rooms up to 550 sq ft', '5-year warranty']), right: iqSwiss }, g);   // fabricator: H 457 × W 524 × D 554; owner 14 Dec: logos front + back, features one side, Swiss the other
   const body = rbox(.38, .71, .41, .03, M(0xf1f2f2, { roughness: .35 }), 0, PH + .355, 0, g);
   plane(.38, .71, new THREE.MeshStandardMaterial({ map: imgTexture('hp'), roughness: .35 }), 0, PH + .355, .2051, 0, g);
@@ -509,7 +509,7 @@ function glassRun(ax, az, bx, bz, bays, withDoor = false) {
 glassRun(GX, -2.5, GX, GZA, 1);
 glassRun(GX, GZA, GFX, GFZ, 1, true);
 { const pane = (draw, x) => { const t = canvasTex(1100, 560, draw);
-    plane(.865, .4404, new THREE.MeshStandardMaterial({ map: t, roughness: .7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25 }), x, F + 2.6126, -0.993); };   // owner 14 Dec: full bay width (865 mm clear), up to the top rail
+    plane(.865, .4404, new THREE.MeshStandardMaterial({ map: t, roughness: .7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25 }), x, F + 2.6126, GFZ + .007); };   // owner 14 Dec: full bay width (865 mm clear), up to the top rail
   // (no band above the glass room: owner, 8 Dec)
   // 14 Dec (owner): on the side glass that runs from the back wall, where the PRO1 duct enters; set below the duct (2.25–2.41 m)
   const paneL = (draw) => { const t = canvasTex(1100, 560, draw);
@@ -523,7 +523,7 @@ glassRun(GX, GZA, GFX, GFZ, 1, true);
     c.font = `500 ${h * .09}px ${SANS}`; c.fillText('Scan the QR  →', w * .06, h * .82, tw);
     c.fillStyle = '#ffffff'; c.fillRect(qx, qy, qs, qs); c.drawImage(IMG.qrSite, qx, qy, qs, qs); }, 2.05); }   // 14 Dec: real QR → myvaayoo.com Zoho 'Contact Us' form (feeds CRM as 'Website form')
 // glass-room sensor screen on the angled glass, facing the corner: proves the "12" on the tower
-{ const ax = GX, az = GZA, bx = GFX, bz = GFZ, L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, nx = -dz, nz = dx;
+if (0) { const ax = GX, az = GZA, bx = GFX, bz = GFZ, L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, nx = -dz, nz = dx;
   const cx = (ax + bx) / 2 - dx * .19 - nx * .03, cz = (az + bz) / 2 - dz * .19 - nz * .03, ry = Math.atan2(nx, nz);
   const t = canvasTex(800, 500, (c, w, h) => { c.fillStyle = '#0b1215'; c.fillRect(0, 0, w, h); c.textAlign = 'center';
     c.fillStyle = '#8fa3aa'; c.font = `600 ${h * .075}px ${SANS}`; c.fillText('AQI · LIVE', w / 2, h * .14);
@@ -547,12 +547,12 @@ downlight(0.5, F + H - .03, -1.9, 4); downlight(1.6, F + H - .03, -1.75, 4);
 // client logo wall on the back wall inside the room
 { const im = IMG.clients; const t = canvasTex(im.width, im.height, (c, W, Hh) => { c.drawImage(im, 0, 0); const d = c.getImageData(0, 0, W, Hh), a = d.data;
     for (let k = 0; k < a.length; k += 4) { const l = .3 * a[k] + .59 * a[k + 1] + .11 * a[k + 2]; if (l < 235) { const f = Math.max(0, (l - 40) / 195) * .55; a[k] = 34 + (a[k] - 34) * f; a[k + 1] = 38 + (a[k + 1] - 38) * f; a[k + 2] = 41 + (a[k + 2] - 41) * f; } } c.putImageData(d, 0, 0); });
-  if (0) plane(1.5, 1.5 * im.height / im.width, new THREE.MeshStandardMaterial({ map: t, roughness: .7 }), 1.6, F + 2.30, -0.994); }
+  if (0) plane(1.5, 1.5 * im.height / im.width, new THREE.MeshStandardMaterial({ map: t, roughness: .7 }), 1.6, F + 2.30, GFZ + .006); }
 // 14 Dec: logos split — right half on the rightmost front bay, left half on the glass beside VaaYoo MAX; front-left bay left clear
 { const tint = key => { const im = IMG[key]; return canvasTex(im.width, im.height, (c, W, Hh) => { c.drawImage(im, 0, 0); const d = c.getImageData(0, 0, W, Hh), a = d.data;
     for (let k = 0; k < a.length; k += 4) { const l = .3 * a[k] + .59 * a[k + 1] + .11 * a[k + 2]; if (l < 235) { const f = Math.max(0, (l - 40) / 195) * .55; a[k] = 34 + (a[k] - 34) * f; a[k + 1] = 38 + (a[k + 1] - 38) * f; a[k + 2] = 41 + (a[k + 2] - 41) * f; } } c.putImageData(d, 0, 0); }); };
   const LW = .865, LHh = 2.3524, top = F + 2.3924;   // owner 14 Dec: edge to edge, from under the blue box to the bottom rail
-  plane(LW, LHh, new THREE.MeshStandardMaterial({ map: tint('clientsRFull'), roughness: .7 }), 2.05, top - LHh / 2, -0.993);
+  plane(LW, LHh, new THREE.MeshStandardMaterial({ map: tint('clientsRFull'), roughness: .7 }), 2.05, top - LHh / 2, GFZ + .007);
   const LW2 = 1.015, LH2 = 1.6433;   // owner 14 Dec: edge to edge, from under the headline to the bottom rail
   plane(LW2, LH2, new THREE.MeshStandardMaterial({ map: tint('clientsLFull'), roughness: .7 }), GX - .007, F + 1.6833 - LH2 / 2, (-2.5 + GZA) / 2, -Math.PI / 2); }   // full-height logo wall (8 Dec: +WHO, UNDP, IMF, IFC ...)
 // table + two chairs + pendant
@@ -658,7 +658,7 @@ plane(BW, H, new THREE.MeshStandardMaterial({ map: backTex, roughness: .8 }), (B
       const cx = .05 * u + cw2 * (i + .5), ic = document.createElement('canvas'); ic.width = ic.height = 600; const ix = ic.getContext('2d');
       ix.drawImage(IMG[k], 0, 0, 600, 600); ix.globalCompositeOperation = 'source-in'; ix.fillStyle = k === 'icLeaf' ? '#5aa52b' : '#1f5fd1'; ix.fillRect(0, 0, 600, 600);   // cover colours: blue icons, green leaf
       c.drawImage(ic, cx - isz / 2, yI, isz, isz);
-      c.fillStyle = '#16191b'; c.textAlign = 'center'; c.font = `600 ${.0175 * u}px ${AV}`; c.fillText(l1, cx, yI + isz + .03 * u, cw2 * .96); c.fillText(l2, cx, yI + isz + .053 * u, cw2 * .96); c.textAlign = 'left';
+      c.fillStyle = '#16191b'; c.textAlign = 'center'; c.font = `600 ${.0155 * u}px ${AV}`; c.fillText(l1, cx, yI + isz + .03 * u, cw2 * .84); c.fillText(l2, cx, yI + isz + .051 * u, cw2 * .84);   /* audit 14 Dec: labels clear of the dividers */ c.textAlign = 'left';
       if (i) { c.fillStyle = 'rgba(22,25,27,.18)'; c.fillRect(.05 * u + cw2 * i, yI + .005 * u, .0015 * u, isz + .05 * u); } }); });
   plane(PWm, PHm, printMat(wt), -2.13, F + 1.04 + PHm / 2, -2.492); }
 { const rm = M(0x26292b, { metalness: .6, roughness: .35 }), RZ = -2.44, RX0b = -1.78, RX1b = -0.14;
@@ -728,8 +728,8 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
   const g = new THREE.Group(); g.position.set(-0.69, F, -2.12); scene.add(g);   // beside the glass cabin, facing the front aisle
   const PH = .762;   // fabricator: H 762 × 612 × 905; owner 14 Dec: SIDEWAYS — the 905 side faces the aisle; lit on 3 sides, back against the glass cabin
   lightbox(.905, PH, .612, { front: (c, W, Hh, u) => { const im = IMG.logoVYMAX, lw = W * .66, lh = lw * im.height / im.width;
-      c.drawImage(im, (W - lw) / 2, Hh * .4 - lh, lw, lh);
-      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .08 * u, W * .9);
+      c.drawImage(im, (W - lw) / 2, Hh * .4 + .06 * u - lh, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
+      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .14 * u, W * .9);
       { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } },   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
     left: 'lit', right: 'lit' }, g);
   const mW = .88, mH = .45, mD = .58;   // MAX unit size still to confirm (fits the 905 × 612 top)
@@ -808,7 +808,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     // copy (owner, 8 Dec: no ducts; one opening; positive pressure)
     c.fillStyle = '#c7d6db'; c.font = `500 ${.029 * u}px ${SANS}`;
     ['Fits your build: Assess → Design → Install → Certify.', 'One wall opening; positive pressure reaches every room.', 'We provide design, engineering, installation,', 'and post-sale support.'].forEach((l, i) => c.fillText(l, .07 * u, (.66 + i * .048) * u, .74 * u));   // owner 14 Dec: counter aisle copy, as given
-    c.fillStyle = '#34c6e8'; c.font = `600 ${.034 * u}px ${SANS}`; c.fillText('We take care of your air.', .07 * u, .872 * u, 1.01 * u);   // owner 14 Dec (size line dropped)
+    c.fillStyle = '#34c6e8'; c.font = `600 ${.034 * u}px ${SANS}`; c.fillText('We take care of your air.', .07 * u, .857 * u, 1.01 * u);   // owner 14 Dec (size line dropped)
     const q0x = .86 * u, q0y = .66 * u, qs = .2 * u, n = 25, cs = qs / n; c.fillStyle = '#fff'; c.fillRect(q0x - cs, q0y - cs, qs + cs * 2, qs + cs * 2);
     c.drawImage(IMG.qrSite, q0x, q0y, qs, qs);   // 14 Dec: real QR → site-visit form (was a placeholder pattern)
     c.fillStyle = '#34c6e8'; c.font = `600 ${.028 * u}px ${SANS}`; c.textAlign = 'center'; c.fillText('Book a free site visit', q0x + qs / 2, .62 * u); c.textAlign = 'left'; });
@@ -842,7 +842,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
 }
 
 { const a = new THREE.SpotLight(0xfff4e6, 7, 6, .22, .6, 1.3); a.position.set(1.4, pTop - .05, 1.3); a.target.position.set(1.95, F + 1.05, 2.12); scene.add(a, a.target);
-  const b = new THREE.SpotLight(0xfff4e6, 4, 5, .35, .7, 1.3); b.position.set(1.6, pTop - .05, 0.2); b.target.position.set(1.6, F + 2.5, -1.0); scene.add(b, b.target); }
+  const b = new THREE.SpotLight(0xfff4e6, 4, 5, .35, .7, 1.3); b.position.set(1.6, pTop - .05, 0.2); b.target.position.set(1.6, F + 2.5, GFZ); scene.add(b, b.target); }
 [[1.8, -0.4], [0.55, 1.05]].forEach(([x, z]) => { const l = new THREE.SpotLight(0xfff4e6, 5, 6, .2, .6, 1.3); l.position.set(x + .3, pTop - .05, z + 1.1); l.target.position.set(x, F + .9, z); scene.add(l, l.target); });
 // snack counter: cold drinks and chips on the oak top
 { const CT = F + 1.04;
@@ -886,7 +886,7 @@ function ipadStand(x, z, ry, title, lines) {
 ipadStand(2.15, 1.4, -0.8, 'Book a free site visit', ['Tell us your project', 'Homes · offices · buildings', 'Stage · city']);
 ipadStand(-0.85, 2.2, -0.25, 'Book a free site visit', ['Tell us your project', 'Name · firm', 'Call me back']);
 // literature stand: slim white frame, four tiered angled pockets with brochures standing in them
-{ const g = new THREE.Group(); g.position.set(-2.32, F, -0.95); g.rotation.y = -Math.PI / 2; scene.add(g);
+{ const g = new THREE.Group(); g.position.set(-2.32, F, 0.45); g.rotation.y = -Math.PI / 2; scene.add(g);   // audit 14 Dec: moved forward so it no longer hides the counter front text
   const st = M(0xeeeeee, { metalness: .5, roughness: .35 }), wire = (w, h, d, x, y, z) => box(w, h, d, st, x, y, z, g);
   wire(.42, .015, .34, 0, .008, -.05);
   [-.2, .2].forEach(x => { const p = wire(.016, 1.55, .016, x, .78, -.14); p.rotation.x = .12; });
@@ -1003,7 +1003,7 @@ const parts = [
   ['2 × 50" TVs (1105 × 622 mm), centred on the wall, 11" gaps', V(2.35, 1.95, .75)],
   ['IQAir HealthPro 250 XE on 457 × 524 × 554 mm teal podium', V(1.9, 1.35, -0.05)],
   ['IQAir Atem X on 457 × 524 × 554 mm teal podium', V(1.9, 1.35, 1.55)],
-  ['Glass meeting room: black frames, oak fascia, white roof', V(1.4, 3.3, -1.0)],
+  ['Glass meeting room: black frames, oak fascia, white roof', V(1.4, 3.3, GFZ)],
   ['"Trusted by" logos: right half on the rightmost front glass, left half + headline on the side glass where the PRO1 duct enters; front-left glass clear', V(2.05, 2.5, -0.95)],
   ['4 brochure sketches under the TVs, cut out on the teal: Homes, Offices, Schools, Hotels (≈600 × 460 mm each)', V(2.4, .8, -0.3)],
   ['Home facade print: veranda doors, walnut door, louvre band (duct 2 enters here)', V(-1.6, 2.2, -2.45)],
