@@ -16,7 +16,7 @@
   #hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#7d8c97;font-size:12px}
   #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#00A8CC;font-size:15px;z-index:9;background:#eef1f3}
 </style>
-<script src="assets2.js?v=20"></script>
+<script src="assets2.js?v=21"></script>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
@@ -213,6 +213,7 @@ const tealMat = M(TEAL, { roughness: .85 });
 const ZONE = 1.143;   // owner: 45" (1143 mm) of wall above the TVs and 45" below; TVs sit in the 30" between
 const RW = 3.048, RWH = 3.048, RZ0 = -1.0, RZ1 = RZ0 + RW, RZC = (RZ0 + RZ1) / 2, PAD = .127;   // 5" padding around all graphics
 box(.02, RWH, RW, tealMat, 2.49, F + RWH / 2, RZC);
+box(.02, RWH, 2.5 - RZ1, tealMat, 2.49, F + RWH / 2, (RZ1 + 2.5) / 2);   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
 // oak fascia band along the top of the right wall, with downlights
 box(.4, .58, RW, oak(1, 4, Math.PI / 2), 2.5 - .2, F + RWH + .29, RZC);   // oak header sits ON the 10 ft wall: 3.048–3.628 m (12 ft limit 3.658 m)
 function downlight(x, y, z, intensity = 6, angle = .55) {
@@ -269,15 +270,16 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
 });
 
 // 14 Dec: four VaaYoo brochure sketches under the TVs, cut out and printed straight on the teal (Homes, Offices, Schools, Hotels)
-{ const ZT = TVY - TVH / 2 - .06 - .012,   // 14 Dec: 60 mm under the TVs (was F + ZONE - PAD - .05)
+{ const ZT = TVY - TVH / 2 - .046,   // review 4: 26 mm higher
+     // 14 Dec: 60 mm under the TVs (was F + ZONE - PAD - .05)
     ZB = F + PAD, ZC = (RZ0 + RZ1) / 2, ZW = 2 * (RZ1 - .279 - .03 - ZC), Z0 = ZC - ZW / 2, Z1 = ZC + ZW / 2;   // review 14 Dec: centred on the TVs (wall centre), clear of the hashtag strip   // lower 45" zone less 5" padding
   const MT = canvasTex(Math.round(ZW * 1000), 200, (c, W, Hh) => { c.textAlign = 'center'; const u = W / ZW;
     c.fillStyle = '#34c6e8'; c.font = `600 ${.046 * u}px ${SANS}`; c.fillText('OUR MISSION', W / 2, .05 * u);
     c.fillStyle = '#ffffff'; c.font = `italic 400 ${.07 * u}px ${SANS}`; c.fillText('Making a difference in people’s health and well-being', W / 2, .14 * u, W * .98); });
   ELEV.push({ src: () => MT.image, z: (Z0 + Z1) / 2, y: ZT - .1, w: ZW, h: .2 });
   plane(ZW, .2, printMat(MT), 2.468, ZT - .1, (Z0 + Z1) / 2, -Math.PI / 2);
-  const SLOT = ZW / 4, BW = SLOT - .04, LY = ZT - .235, TOPY = ZT - .30, BH = TOPY - ZB - .035;   // review: 60 mm mission→labels, 40 mm labels→sketches
-  const HC0 = Math.min(BH, ...['sk_home', 'sk_offices', 'sk_schools', 'sk_hotels'].map(k => (SLOT - .1) * IMG[k].height / IMG[k].width)), HC = HC0, DROP = (BH - HC) / 2;   // leftover height split above/below the group   // owner 14 Dec: sketches were cramped → ≥100 mm clear between them   // review: one common height so all four end on one line   // 14 Dec: names ABOVE the sketches, in capitals
+  const SLOT = ZW / 4, BW = SLOT - .04, LY = ZT - .205, TOPY = ZT - .27, BH = TOPY - ZB - .035;   // review: 60 mm mission→labels, 40 mm labels→sketches
+  const HC0 = Math.min(BH, ...['sk_home', 'sk_offices', 'sk_schools', 'sk_hotels'].map(k => (SLOT - .07) * IMG[k].height / IMG[k].width)), HC = Math.min(BH, HC0 * 1.12), DROP = Math.min(.02, (BH - HC) / 2);   // review 4: sketches 12% larger   // leftover height split above/below the group   // owner 14 Dec: sketches were cramped → ≥100 mm clear between them   // review: one common height so all four end on one line   // 14 Dec: names ABOVE the sketches, in capitals
   [['sk_home', 'HOMES'], ['sk_offices', 'OFFICES'], ['sk_schools', 'SCHOOLS'], ['sk_hotels', 'HOTELS']].forEach(([k, name], i) => {
     const z = Z0 + SLOT / 2 + i * SLOT, im = IMG[k], r = im.width / im.height;
     let h = HC, w = HC * r;
@@ -290,9 +292,9 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
 // MOUNTAIN FRESH AIR: condensed caps reading bottom-to-top up the 11" strip right of the right TV, tone-on-tone (owner ref, 14 Dec)
 { const SW = .279, SH = RWH, t = canvasTex(279 * 2, 3048 * 2, (c, W, Hh) => { const u = W / SW;
     const font = s => `600 ${s}px "Avenir Next","Montserrat",${SANS}`, T = '#MountainFreshAir';   // owner 14 Dec: lighter weight   // owner 14 Dec: hashtag, as typed
-    const want = (RWH / 2 + TVH / 2 - .05) * u; c.letterSpacing = '0px'; let fs = .1 * u; c.font = font(fs);   // owner 14 Dec: flush to the wall edge; runs from the TVs' bottom edge up to the top, not the full wall
+    const want = (RWH / 2 + TVH / 2 - .127) * u; c.letterSpacing = '0px'; let fs = .1 * u; c.font = font(fs);   // owner 14 Dec: flush to the wall edge; runs from the TVs' bottom edge up to the top, not the full wall   // review 4: top stops at the 127 mm padding
     fs *= want / c.measureText(T).width; c.font = font(fs); const sp = 0, wt = c.measureText(T).width;
-    c.save(); c.translate(W, .05 * u + wt); c.rotate(-Math.PI / 2); c.textBaseline = 'alphabetic';
+    c.save(); c.translate(W, .127 * u + wt); c.rotate(-Math.PI / 2); c.textBaseline = 'alphabetic';
     c.fillStyle = 'rgba(159,216,234,.17)'; c.fillText(T, 0, 0); c.restore(); });
   const zc = RZ1 - SW / 2, yc = F + SH / 2;
   ELEV.push({ src: () => t.image, z: zc, y: yc, w: SW, h: SH });
@@ -307,39 +309,48 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   // letter sizes (em): heading 120 mm, numbers 110, product names 68, body 50, sub/origin 42, proof 36, labels 34 mm
   g.textBaseline = 'alphabetic'; g.translate(0, .045 * px); const VS = 1.14;   // 14 Dec: rows opened up into the taller band   // review 2: whole block 40 mm lower
   const LW = 1.9, G0 = .03, CX = (G0 + (LW - .07) / 2) * px;   // review 3: grid inset 30 mm left, 40 mm short of the divider   // review 2: columns 12 mm right
-  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `400 ${.125 * px}px ${SANS}`; g.fillText('Four decades of cleaner air', CX, .11 * VS * px);
+  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.13 * px}px ${SANS}`; g.letterSpacing = `${.005 * px}px`; g.fillText('PARTICLES MATTER.', CX, .0904 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
+  g.fillStyle = '#34c6e8'; g.font = `500 ${.066 * px}px ${SANS}`; g.letterSpacing = `${.003 * px}px`; g.fillText('WE ENGINEER CLEAN AIR SPACES.', CX, .1579 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';
   g.fillStyle = '#b9ccd3'; g.font = `500 ${.046 * px}px ${SANS}`;
-  g.fillText('India’s first and largest indoor air quality company  ·  Exclusive India partner of IQAir', CX, .2 * VS * px, (LW - .03) * px);
+  { const fs = .046 * px, y = .2263 * VS * px, R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
+    const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
+    const tw = seg.reduce((a, [t, f]) => { g.font = f; return a + g.measureText(t).width; }, 0); let x = CX - tw / 2; g.textAlign = 'left';
+    seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; g.fillText(t, x, y + dy); x += g.measureText(t).width; }); g.textAlign = 'center'; }
   g.fillStyle = '#9fd8ea'; g.font = `italic 500 ${.046 * px}px ${SANS}`;   // origin line (owner, 14 Dec: 'India's healthiest')
-  g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .265 * VS * px, (LW - .03) * px);
+  g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .2789 * VS * px, (LW - .03) * px);
   const cols = [   // order + copy per owner, 14 Dec
-    ['Air testing', 'ANY BUILDING', 'PM2.5, CO₂,|VOCs and more.',   // owner 14 Dec: say what is tested (BE testing brochure)
+    ['Air testing', 'ANY BUILDING', 'Particulate|matter, VOCs|and gases.',   // owner 14 Dec: say what is tested (BE testing brochure)
       'Founder co-wrote|ISHRAE’s IAQ standard'],
-    ['IQAir', 'ROOMS · SHOW FLATS', 'Medical-grade|room purifiers.', 'Swiss engineered'],
-    ['VaaYoo', 'HOMES', 'One unit,|whole home.', 'Made in India|ISO certified'],   // owner 14 Dec: ISO, not ISI
-    ['Central Projects', 'OFFICES · HOTELS', 'NEST filters,|APS systems.', 'Winner, ADB global|challenge 2019'],
+    ['IQAir', 'ROOMS', 'Captures 100×|smaller particles|than traditional|room purifiers.', 'Swiss engineered'],
+    ['VaaYoo', 'HOMES / OFFICES', 'One unit,|whole home.', 'Made in India|ISO, BIS & CE certified'],   // owner 14 Dec: ISO, not ISI
+    ['Custom Solutions', 'COMMERCIAL / VILLAS', 'NEST filters,|APS systems.', 'Winner, ADB global|challenge 2019'],
   ];
   const colW = (LW - .07) / 4 * px, inner = colW - .06 * px;   // 60 mm clear gutter between columns
   let ns = .08; g.font = `600 ${ns * px}px ${SANS}`;
   while (Math.max(...cols.map(c => g.measureText(c[0]).width)) > inner) { ns -= .002; g.font = `600 ${ns * px}px ${SANS}`; }
   cols.forEach(([name, tag, body, proof], i) => {
     const x = G0 * px + i * colW + colW / 2; g.textAlign = 'center';
-    g.fillStyle = '#34c6e8'; g.font = `600 ${ns * px}px ${SANS}`; g.fillText(name, x, .42 * VS * px);
-    g.fillStyle = '#9fd8ea'; g.font = `600 ${.042 * px}px ${SANS}`; g.fillText(tag, x, .49 * VS * px, inner);
-    g.fillStyle = '#e6eef1'; g.font = `500 ${.054 * px}px ${SANS}`;
-    body.split('|').forEach((l, k) => g.fillText(l, x, (.585 + k * .073) * VS * px));   // hand-set line breaks
+    g.fillStyle = '#34c6e8'; g.font = `600 ${ns * px}px ${SANS}`; g.fillText(name, x, .385 * VS * px);   // owner 14 Dec: new tags + up to 4 body lines; rows tightened
+    g.fillStyle = '#9fd8ea'; g.font = `600 ${.036 * px}px ${SANS}`; g.fillText(tag, x, .44 * VS * px, inner);
+    g.fillStyle = '#e6eef1'; g.font = `500 ${.05 * px}px ${SANS}`;
+    body.split('|').forEach((l, k) => g.fillText(l, x, (.52 + k * .058) * VS * px, inner));   // hand-set line breaks
+    g.fillStyle = 'rgba(52,198,232,.55)'; g.fillRect(x - .02 * px, (.765 * VS - .039 * .71 - .025) * px, .04 * px, .003 * px);   // review 4: short rule so the gaps above read as planned
     g.fillStyle = '#5fd6f2'; g.font = `italic 600 ${.039 * px}px ${SANS}`;
-    proof.split('|').forEach((l, k) => g.fillText(l, x, (.755 + k * .055) * VS * px));
+    proof.split('|').forEach((l, k) => g.fillText(l, x, (.765 + k * .05) * VS * px, inner));
+    if (name === 'IQAir') { const fs = .036 * px, fx = x - fs / 2, fy = (.765 + .05) * VS * px - fs * .86, a = fs / 32;   // owner 14 Dec: Swiss flag as the 2nd proof line (official 32-unit grid: arms 6 wide, 20 long)
+      g.fillStyle = '#DA291C'; g.fillRect(fx, fy, fs, fs); g.fillStyle = '#ffffff'; g.fillRect(fx + 13 * a, fy + 6 * a, 6 * a, 20 * a); g.fillRect(fx + 6 * a, fy + 13 * a, 20 * a, 6 * a); }
     g.textAlign = 'left';
   });
   // mission moved to the lower zone, above the sketches (14 Dec)
   // the three proof numbers (owner, 14 Dec), set large
-  const sx = 1.95 * px; g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(sx - .05 * px, .0 * px, .003 * px, .82 * VS * px);
-  [['40+', 'years of expertise'], ['15,000+', 'homes and offices'], ['25 million+', 'sq ft of clean air']].forEach(([n, l], i) => {
-    const y = (.1 + i * .305) * VS * px, nx = (sx + HW * px) / 2; g.textAlign = 'center';
-    g.fillStyle = '#ffffff'; g.font = `600 ${.11 * px}px ${SANS}`; g.fillText(n, nx, y, (HW - 1.98) * px);
-    g.fillStyle = '#9fd8ea'; g.font = `500 ${.05 * px}px ${SANS}`; g.fillText(l, nx, y + .07 * px); g.textAlign = 'left';
-  });
+  const sx = 1.95 * px; g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(sx - .05 * px, .0 * px, .003 * px, .835 * VS * px);
+  { const colW = (HW - 1.95 - .06) * px, nx = (sx + HW * px) / 2 - .023 * px;   // review 4: equal air left/right   // owner 14 Dec: gaps too big — numbers as large as '25 million+' allows, labels on 2 larger lines, group spans heading top → last proof line
+    g.font = `600 ${px}px ${SANS}`; const fN = Math.min(.14 * px, colW / g.measureText('25 million+').width * px), cap = fN * .71, fL = .062 * px, l1 = fN * .62, l2 = fL * 1.22;
+    const top = (.0904 * VS - .13 * .71) * px, bot = (.765 + .05) * VS * px, blk = cap + l1 + l2, gap = (bot - top - 3 * blk) / 2;
+    [['40+', 'years of', 'expertise'], ['15,000+', 'homes and', 'offices'], ['25 million+', 'sq ft of', 'clean air']].forEach(([n, a, b], i) => {
+      const y = top + i * (blk + gap) + cap; g.textAlign = 'center';
+      g.fillStyle = '#ffffff'; g.font = `600 ${fN}px ${SANS}`; g.fillText(n, nx, y);
+      g.fillStyle = '#9fd8ea'; g.font = `500 ${fL}px ${SANS}`; g.fillText(a, nx, y + l1); g.fillText(b, nx, y + l1 + l2); g.textAlign = 'left'; }); }
 });
 plane(HW, HH, printMat(histTex), 2.449, HY + HH / 2, (HZ0 + HZ1) / 2, -Math.PI / 2);
 ELEV.push({ src: () => histTex.image, z: (HZ0 + HZ1) / 2, y: HY + HH / 2, w: HW, h: HH });
@@ -617,10 +628,7 @@ plane(BW, H, new THREE.MeshStandardMaterial({ map: backTex, roughness: .8 }), (B
     c.fillStyle = 'rgba(19,120,150,.07)'; c.beginPath(); c.moveTo(0, h);
     [[0, .97], [.14, .93], [.27, .96], [.4, .91], [.52, .95], [.66, .92], [.66, 1.14]].forEach(([x, y]) => c.lineTo(x * u, y * u)); c.closePath(); c.fill();
     // logo, white-recoloured (black 'PRO' → white, white box out)
-    { const im = IMG.logoPRO1, lh = .06 * u, lw = lh * im.width / im.height, o = document.createElement('canvas'); o.width = Math.round(lw); o.height = Math.round(lh);
-      const x = o.getContext('2d'); x.drawImage(im, 0, 0, o.width, o.height); const d = x.getImageData(0, 0, o.width, o.height), a = d.data;
-      for (let i = 0; i < a.length; i += 4) { const v = a[i] + a[i + 1] + a[i + 2]; if (v > 690) a[i + 3] = 0; }   // logo in its own colours on the light ground
-      x.putImageData(d, 0, 0); c.drawImage(o, X, .06 * u); }
+    { const im = IMG.logoBEleaf, lh = .065 * u, lw = lh * im.width / im.height; c.drawImage(im, X, .055 * u, lw, lh); }   // owner 14 Dec: BreatheEasy leaf logo (not VaaYoo PRO1) above LET'S BREATHE FRESH
     c.textBaseline = 'alphabetic'; const fit = (t, wt2, target) => { let f = .2 * u; c.font = `${wt2} ${f}px ${AV}`; f *= target / c.measureText(t).width; c.font = `${wt2} ${f}px ${AV}`; return f; };
     const T = .53 * u;
     let f = fit('BREATHE', 200, T); c.fillStyle = '#16191b'; c.font = `200 ${f}px ${AV}`; c.fillText('LET’S', X, .27 * u);
@@ -708,7 +716,8 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
   const PH = .762;   // fabricator: H 762 × 612 × 905; owner 14 Dec: SIDEWAYS — the 905 side faces the aisle; lit on 3 sides, back against the glass cabin
   lightbox(.905, PH, .612, { front: (c, W, Hh, u) => { const im = IMG.logoVYMAX, lw = W * .66, lh = lw * im.height / im.width;
       c.drawImage(im, (W - lw) / 2, Hh * .4 - lh, lw, lh);
-      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Heats · cools · dehumidifies · purifies', W / 2, Hh * .4 + .08 * u, W * .9); },   // owner: line strengthened
+      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .08 * u, W * .9);
+      { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } },   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
     left: 'lit', right: 'lit' }, g);
   const mW = .88, mH = .45, mD = .58;   // MAX unit size still to confirm (fits the 905 × 612 top)
   const mg = new THREE.Group(); mg.position.set(0, PH, 0); mg.rotation.y = 0; g.add(mg);   // long side across the front, like the podium
