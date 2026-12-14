@@ -16,7 +16,7 @@
   #hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#7d8c97;font-size:12px}
   #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#00A8CC;font-size:15px;z-index:9;background:#eef1f3}
 </style>
-<script src="assets2.js?v=21"></script>
+<script src="assets2.js?v=23"></script>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
@@ -213,7 +213,7 @@ const tealMat = M(TEAL, { roughness: .85 });
 const ZONE = 1.143;   // owner: 45" (1143 mm) of wall above the TVs and 45" below; TVs sit in the 30" between
 const RW = 3.048, RWH = 3.048, RZ0 = -1.0, RZ1 = RZ0 + RW, RZC = (RZ0 + RZ1) / 2, PAD = .127;   // 5" padding around all graphics
 box(.02, RWH, RW, tealMat, 2.49, F + RWH / 2, RZC);
-box(.02, RWH, 2.5 - RZ1, tealMat, 2.49, F + RWH / 2, (RZ1 + 2.5) / 2);   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
+// teal filler removed 14 Dec (owner): wall is exactly 10 ft; the gap to the stall front stays as it was   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
 // oak fascia band along the top of the right wall, with downlights
 box(.4, .58, RW, oak(1, 4, Math.PI / 2), 2.5 - .2, F + RWH + .29, RZC);   // oak header sits ON the 10 ft wall: 3.048–3.628 m (12 ft limit 3.658 m)
 function downlight(x, y, z, intensity = 6, angle = .55) {
@@ -270,7 +270,7 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
 });
 
 // 14 Dec: four VaaYoo brochure sketches under the TVs, cut out and printed straight on the teal (Homes, Offices, Schools, Hotels)
-{ const ZT = TVY - TVH / 2 - .046,   // review 4: 26 mm higher
+{ const ZT = F + 1.143 + .01,   // review 4: 26 mm higher
      // 14 Dec: 60 mm under the TVs (was F + ZONE - PAD - .05)
     ZB = F + PAD, ZC = (RZ0 + RZ1) / 2, ZW = 2 * (RZ1 - .279 - .03 - ZC), Z0 = ZC - ZW / 2, Z1 = ZC + ZW / 2;   // review 14 Dec: centred on the TVs (wall centre), clear of the hashtag strip   // lower 45" zone less 5" padding
   const MT = canvasTex(Math.round(ZW * 1000), 200, (c, W, Hh) => { c.textAlign = 'center'; const u = W / ZW;
@@ -300,7 +300,7 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
   ELEV.push({ src: () => t.image, z: zc, y: yc, w: SW, h: SH });
   plane(SW, SH, new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .8, depthWrite: false }), 2.4685, yc, zc, -Math.PI / 2); }
 // company history band above the TVs (printed vinyl on the wall)
-const STRIP = .279, HZ0 = RZ0 + PAD, HZ1 = RZ1 - STRIP, HW = HZ1 - HZ0, HY = TVY + TVH / 2 + .06, HH = F + RWH - PAD - HY;   // owner 14 Dec: 60 mm gap to the TVs, 127 mm at the wall top → 2.642 × 1.026 m. Was 0.889 (14 Dec: right 11" strip kept for MOUNTAIN FRESH AIR)
+const STRIP = .279, HZ0 = RZ0 + PAD, HZ1 = RZ1 - STRIP, HW = HZ1 - HZ0, HY = F + RWH - 1.143, HH = F + RWH - PAD - HY;   // owner 14 Dec: 60 mm gap to the TVs, 127 mm at the wall top → 2.642 × 1.026 m. Was 0.889 (14 Dec: right 11" strip kept for MOUNTAIN FRESH AIR)
 const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, Hh) => {
   const px = W / HW;                       // pixels per metre
   // faint ridge line along the bottom, the brand's mountain motif
@@ -315,14 +315,14 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   { const fs = .046 * px, y = .2263 * VS * px, R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
     const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
     const tw = seg.reduce((a, [t, f]) => { g.font = f; return a + g.measureText(t).width; }, 0); let x = CX - tw / 2; g.textAlign = 'left';
-    seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; g.fillText(t, x, y + dy); x += g.measureText(t).width; }); g.textAlign = 'center'; }
+    seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; const lead = t.startsWith(' ') ? g.measureText(' ').width : 0; g.fillText(t.trim(), x + lead, y + dy); x += g.measureText(t).width; }); g.textAlign = 'center'; }   // spaces as measured steps, not glyphs (the PDF export drops edge spaces)
   g.fillStyle = '#9fd8ea'; g.font = `italic 500 ${.046 * px}px ${SANS}`;   // origin line (owner, 14 Dec: 'India's healthiest')
   g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .2789 * VS * px, (LW - .03) * px);
   const cols = [   // order + copy per owner, 14 Dec
     ['Air testing', 'ANY BUILDING', 'Particulate|matter, VOCs|and gases.',   // owner 14 Dec: say what is tested (BE testing brochure)
       'Founder co-wrote|ISHRAE’s IAQ standard'],
-    ['IQAir', 'ROOMS', 'Captures 100×|smaller particles|than traditional|room purifiers.', 'Swiss engineered'],
-    ['VaaYoo', 'HOMES / OFFICES', 'One unit,|whole home.', 'Made in India|ISO, BIS & CE certified'],   // owner 14 Dec: ISO, not ISI
+    ['IQAir', 'ROOMS', 'Captures ultrafine|particles and|toxic gases.', 'Swiss engineered'],
+    ['VaaYoo', 'HOMES / OFFICES', 'One unit,|whole home.', 'Made in India|BIS & CE certified'],   // owner 14 Dec: BIS & CE certified wherever VaaYoo says certified
     ['Custom Solutions', 'COMMERCIAL / VILLAS', 'NEST filters,|APS systems.', 'Winner, ADB global|challenge 2019'],
   ];
   const colW = (LW - .07) / 4 * px, inner = colW - .06 * px;   // 60 mm clear gutter between columns
@@ -386,6 +386,14 @@ function lightbox(w, h, d, faces, parent, body = solidWhite) {
       plane(fw - .016, h - .016, litMat(tex), x, h / 2, z, ry, parent); });
 }
 const logoCentred = (key, frac = .7) => (c, W, Hh) => { const im = IMG[key]; let lw = W * frac, lh = lw * im.height / im.width; if (lh > Hh * .42) { lh = Hh * .42; lw = lh * im.width / im.height; } c.drawImage(im, (W - lw) / 2, (Hh - lh) / 2, lw, lh); };
+const iqFeat = (name, lines) => (c, W, Hh) => { c.textBaseline = 'alphabetic'; c.textAlign = 'left'; const L = W * .1;   // owner 14 Dec: IQAir product side = name + top 3 features
+  c.fillStyle = '#16191b'; c.font = `300 ${Hh * .065}px ${SANS}`; c.fillText('IQAir', L, Hh * .24); c.font = `600 ${Hh * .12}px ${SANS}`; c.fillText(name, L, Hh * .38, W * .8);
+  c.fillStyle = '#DA291C'; c.fillRect(L, Hh * .44, W * .12, Hh * .008);
+  c.font = `500 ${Hh * .068}px ${SANS}`; lines.forEach((l, i) => { c.fillStyle = '#DA291C'; c.fillRect(L, Hh * (.575 + i * .12) - Hh * .032, Hh * .028, Hh * .028); c.fillStyle = '#3a4246'; c.fillText(l, L + Hh * .06, Hh * (.575 + i * .12), W * .78); }); };
+const iqSwiss = (c, W, Hh) => { const fs = Hh * .3, fx = (W - fs) / 2, fy = Hh * .16, a = fs / 32;   // owner 14 Dec: Swiss side (Atem X is made in Germany, so 'Swiss engineered', not 'Made in Switzerland')
+  c.fillStyle = '#DA291C'; c.fillRect(fx, fy, fs, fs); c.fillStyle = '#ffffff'; c.fillRect(fx + 13 * a, fy + 6 * a, 6 * a, 20 * a); c.fillRect(fx + 6 * a, fy + 13 * a, 20 * a, 6 * a);
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#16191b'; c.font = `600 ${Hh * .1}px ${SANS}`; c.fillText('Swiss engineered', W / 2, Hh * .64, W * .86);
+  c.fillStyle = '#5b6468'; c.font = `400 ${Hh * .06}px ${SANS}`; c.fillText('IQAir · since 1963', W / 2, Hh * .76, W * .8); c.textAlign = 'left'; };
 // podium front panel (owner 14 Dec): name, one-line descriptor, short proof lines; print sits above the LED line
 function podFace(w, h, d, name, sub, lines, parent, teal, k = 1) {
   const FW = w - .05, FH = Math.min(h - .08, (.175 + (lines.length - 1) * .044 + .045) * k), y = h - .04 - FH / 2;
@@ -407,7 +415,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
   plane(.78, .072, printMat(s2), 2.471, F + .95, .6, -Math.PI / 2); }
 // VaaYoo PRO1 podium at the front-right corner: the unit at eye level, so visitors can see and touch it
 // (the hung PRO1 shows the install; this one shows the product)
-{ const g = new THREE.Group(); g.position.set(1.95, F, 2.12); g.rotation.y = -0.42; scene.add(g);
+{ const g = new THREE.Group(); g.position.set(0.55, F, 1.05); g.rotation.y = FACE; scene.add(g);   // owner 14 Dec: swapped with the Atem X podium
   const PH = .665, PW = .682, PD = .70;   // fabricator 14 Dec: H 700 (incl. 35 oak top) × W 682 × D 700
   rbox(PW, PH, PD, .015, M(TEAL, { roughness: .6 }), 0, PH / 2, 0, g);
   box(PW + .02, .035, PD + .02, oak(1, 1), 0, PH + .0175, 0, g);
@@ -420,9 +428,9 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
     c.fillStyle = '#34c6e8'; c.font = `600 ${.085 * u}px ${SANS}`; c.fillText('PRO1', x, .1 * u);
     c.fillStyle = '#ffffff'; c.font = `500 ${.033 * u}px ${SANS}`; c.fillText('Filtered fresh air for the whole home.', L, .165 * u);
     c.fillStyle = '#c7d6db'; c.font = `500 ${.029 * u}px ${SANS}`;
-    ['Fitted outside, on the balcony or utility', 'One wall opening, no ducts', 'HEPA + gas & VOC filters · app control'].forEach((l, i) => {
-      c.fillStyle = '#34c6e8'; c.fillRect(L, (.218 + i * .05) * u - .012 * u, .012 * u, .012 * u); c.fillStyle = '#c7d6db'; c.fillText(l, L + .028 * u, (.218 + i * .05) * u, w - 2 * L - .03 * u); });
-    c.fillStyle = '#9fd8ea'; c.font = `italic 600 ${.029 * u}px ${SANS}`; c.fillText('Made in India · ISO certified', L, .385 * u);   // owner 14 Dec: ISO, not ISI
+    ['No indoor space', 'Fitted on the balcony or utility', 'One wall opening, no ducts', 'HEPA + gas & VOC filters · app control'].forEach((l, i) => {   // owner 14 Dec bullets
+      c.fillStyle = '#34c6e8'; c.fillRect(L, (.212 + i * .044) * u - .012 * u, .012 * u, .012 * u); c.fillStyle = '#c7d6db'; c.fillText(l, L + .028 * u, (.212 + i * .044) * u, w - 2 * L - .03 * u); });
+    c.fillStyle = '#9fd8ea'; c.font = `italic 600 ${.029 * u}px ${SANS}`; c.fillText('Made in India · BIS & CE certified', L, .39 * u);   // owner 14 Dec
     c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(L, .42 * u, w - 2 * L - .2 * u, 2);
     const qs = .15 * u, qx = w - L - qs, qy = h - .03 * u - qs;   // real QR → site-visit form (same as the glass; lands in CRM)
     c.fillStyle = '#ffffff'; c.fillRect(qx - .008 * u, qy - .008 * u, qs + .016 * u, qs + .016 * u); c.drawImage(IMG.qrSite, qx, qy, qs, qs);
@@ -430,11 +438,13 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
     c.fillStyle = '#9fd8ea'; c.font = `500 ${.03 * u}px ${SANS}`; c.fillText('Scan the QR  →', L, .585 * u); });
   plane(FW, FH, printMat(pf), 0, PH / 2, PD / 2 + .002, 0, g);
   // back (owner 14 Dec): the brochure's India AQI map page, edge to edge; left + right faces = lightbox (content to come)
-  { const bw = PW - .016, bh = PH - .016, mt = canvasTex(Math.round(bw * 2000), Math.round(bh * 2000), (c, W, Hh) => { c.fillStyle = '#edecec'; c.fillRect(0, 0, W, Hh);
+  { const bw = PD - .016, bh = PH - .016, mt = canvasTex(Math.round(bw * 2000), Math.round(bh * 2000), (c, W, Hh) => { c.fillStyle = '#edecec'; c.fillRect(0, 0, W, Hh);
       const s2 = Math.min(W, Hh); c.drawImage(IMG.indiaMap, (W - s2) / 2, (Hh - s2) / 2, s2, s2); });
-    plane(bw, bh, printMat(mt), 0, PH / 2, -PD / 2 - .002, Math.PI, g);
-    const lt = canvasTex(Math.round((PD - .016) * 1500), Math.round((PH - .016) * 1500), (c, W, Hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, Hh); logoCentred('logoPRO1', .8)(c, W, Hh); });   // owner: PRO1 logo on both lit sides
-    [1, -1].forEach(sg => plane(PD - .016, PH - .016, litMat(lt), sg * (PW / 2 + .002), PH / 2, 0, sg * Math.PI / 2, g)); }
+    plane(PD - .016, bh, printMat(mt), -(PW / 2 + .002), PH / 2, 0, -Math.PI / 2, g);   // owner 14 Dec: map on the side next to the text face (faces into the stall)
+    const litDraw = (c, W, Hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, Hh); const im = IMG.logoPRO1; let lw = W * .74, lh = lw * im.height / im.width; if (lh > Hh * .3) { lh = Hh * .3; lw = lh * im.width / im.height; }
+      c.drawImage(im, (W - lw) / 2, Hh * .44 - lh / 2, lw, lh); c.fillStyle = '#17343c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `500 ${Hh * .075}px ${SANS}`; c.fillText('myvaayoo.com', W / 2, Hh * .44 + lh / 2 + Hh * .13, W * .8); };   // owner 14 Dec: PRO1 logo + myvaayoo.com
+    const ltS = canvasTex(Math.round((PD - .016) * 1500), Math.round((PH - .016) * 1500), litDraw), ltB = canvasTex(Math.round((PW - .016) * 1500), Math.round((PH - .016) * 1500), litDraw);
+    plane(PD - .016, PH - .016, litMat(ltS), PW / 2 + .002, PH / 2, 0, Math.PI / 2, g); plane(PW - .016, PH - .016, litMat(ltB), 0, PH / 2, -PD / 2 - .002, Math.PI, g); }
   // the PRO1 itself: 534 (deep) × 505 (tall) × 368 (wide) mm; logo face to the front, outlet face to the right
   const W = .368, Hh = .505, D = .534, y = PH + .035 + Hh / 2;
   const body = M(0xeceae4, { roughness: .45, metalness: .05 });
@@ -456,15 +466,15 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
 // IQAir HealthPro 250 XE  (71 × 38 × 41 cm)
 {
   const g = new THREE.Group(); g.position.set(1.8, F, -0.4); g.rotation.y = FACE; scene.add(g);
-  const PH = .457; lightbox(.524, PH, .554, { all: logoCentred('logoIQ') }, g);   // fabricator: H 457 × W 524 × D 554; owner: lit on all 4 sides, IQAir logo centred
+  const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('HealthPro 250 XE', ['HyperHEPA filtration', 'Rooms up to 550 sq ft', '5-year warranty']), right: iqSwiss }, g);   // fabricator: H 457 × W 524 × D 554; owner 14 Dec: logos front + back, features one side, Swiss the other
   const body = rbox(.38, .71, .41, .03, M(0xf1f2f2, { roughness: .35 }), 0, PH + .355, 0, g);
   plane(.38, .71, new THREE.MeshStandardMaterial({ map: imgTexture('hp'), roughness: .35 }), 0, PH + .355, .2051, 0, g);
   box(.3, .012, .3, M(0xb8bcc0, { roughness: .8 }), 0, PH + .71 + .002, 0, g);
 }
 // IQAir Atem X  (68.8 × 64 × 25.4 cm, on its die-cast stand)
 {
-  const g = new THREE.Group(); g.position.set(0.55, F, 1.05); g.rotation.y = FACE; scene.add(g);
-  const PH = .457; lightbox(.524, PH, .554, { all: logoCentred('logoIQ') }, g);   // same podium as the 250 XE
+  const g = new THREE.Group(); g.position.set(1.95, F, 2.12); g.rotation.y = -0.42; scene.add(g);   // owner 14 Dec: swapped with the PRO1 podium
+  const PH = .457; lightbox(.524, PH, .554, { front: logoCentred('logoIQ'), back: logoCentred('logoIQ'), left: iqFeat('Atem X', ['3 HyperHEPA filters', 'Rooms up to 900 sq ft', '5-year warranty']), right: iqSwiss }, g);   // same podium as the 250 XE; owner 14 Dec: up to 900 sq ft
   const R = .32, D = .2, cy = PH + .688 - R;
   const grill = canvasTex(2048, 64, (c, W, Hh) => { c.fillStyle = '#f4f4f4'; c.fillRect(0, 0, W, Hh); c.fillStyle = '#c9cccf'; for (let x = 0; x < W; x += 8) c.fillRect(x, 0, 3, Hh); });
   const rim = new THREE.Mesh(new THREE.CylinderGeometry(R, R, D, 128, 1, true), new THREE.MeshStandardMaterial({ map: grill, roughness: .55, side: THREE.DoubleSide }));
@@ -496,13 +506,13 @@ function glassRun(ax, az, bx, bz, bays, withDoor = false) {
 glassRun(GX, -2.5, GX, GZA, 1);
 glassRun(GX, GZA, GFX, GFZ, 1, true);
 { const pane = (draw, x) => { const t = canvasTex(1100, 560, draw);
-    plane(.84, .428, new THREE.MeshStandardMaterial({ map: t, roughness: .7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25 }), x, F + 2.53, -0.994); };
+    plane(.865, .4404, new THREE.MeshStandardMaterial({ map: t, roughness: .7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25 }), x, F + 2.6126, -0.993); };   // owner 14 Dec: full bay width (865 mm clear), up to the top rail
   // (no band above the glass room: owner, 8 Dec)
   // 14 Dec (owner): on the side glass that runs from the back wall, where the PRO1 duct enters; set below the duct (2.25–2.41 m)
   const paneL = (draw) => { const t = canvasTex(1100, 560, draw);
-    plane(.8, .407, new THREE.MeshStandardMaterial({ map: t, roughness: .7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25 }), GX - .006, F + 1.94, (-2.5 + GZA) / 2, -Math.PI / 2); };
+    plane(1.015, .5167, new THREE.MeshStandardMaterial({ map: t, roughness: .7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25 }), GX - .007, F + 1.9417, (-2.5 + GZA) / 2, -Math.PI / 2); };   // owner 14 Dec: full glass width (1015 mm clear), top 30 mm under the duct
   paneL((c, w, h) => { c.fillStyle = '#17343c'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = `300 ${h * .2}px ${SANS}`;
-    c.fillText('Air is the', w * .07, h * .3); c.fillText('new address.', w * .07, h * .54); c.fillStyle = '#34c6e8'; c.font = `600 ${h * .095}px ${SANS}`; c.fillText('Clean air your buyers can measure.', w * .07, h * .76, w * .88); });   // 14 Dec: real estate headline; owner 14 Dec: own hook, not the testing line
+    c.fillText('Clean Air is the', w * .07, h * .3, w * .88); c.fillText('new address.', w * .07, h * .54); c.fillStyle = '#34c6e8'; c.font = `600 ${h * .095}px ${SANS}`; c.fillText('Clean air your buyers can measure.', w * .07, h * .76, w * .88); });   // 14 Dec: real estate headline; owner 14 Dec: own hook, not the testing line
   if (0) pane((c, w, h) => { c.fillText('Fresh, filtered air', w * .07, h * .27); c.fillText('for every building', w * .07, h * .49); c.fillStyle = '#34c6e8'; c.font = `600 ${h * .2}px ${SANS}`; c.fillText('you design.', w * .07, h * .71); c.fillStyle = '#c7d6db'; c.font = `500 ${h * .085}px ${SANS}`; c.fillText('Homes · offices · whole buildings', w * .07, h * .9); }, 1.15);
   pane((c, w, h) => { c.fillStyle = '#00a8cc'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = `600 ${h * .17}px ${SANS}`;
     const qs = h * .74, qx = w - qs - h * .09, qy = (h - qs) / 2, tw = qx - w * .06 - h * .06;   // QR right, text left; nothing overlaps
@@ -538,10 +548,10 @@ downlight(0.5, F + H - .03, -1.9, 4); downlight(1.6, F + H - .03, -1.75, 4);
 // 14 Dec: logos split — right half on the rightmost front bay, left half on the glass beside VaaYoo MAX; front-left bay left clear
 { const tint = key => { const im = IMG[key]; return canvasTex(im.width, im.height, (c, W, Hh) => { c.drawImage(im, 0, 0); const d = c.getImageData(0, 0, W, Hh), a = d.data;
     for (let k = 0; k < a.length; k += 4) { const l = .3 * a[k] + .59 * a[k + 1] + .11 * a[k + 2]; if (l < 235) { const f = Math.max(0, (l - 40) / 195) * .55; a[k] = 34 + (a[k] - 34) * f; a[k + 1] = 38 + (a[k + 1] - 38) * f; a[k + 2] = 41 + (a[k + 2] - 41) * f; } } c.putImageData(d, 0, 0); }); };
-  const LW = .8, LHh = LW * IMG.clientsR.height / IMG.clientsR.width, top = F + 2.27;
-  plane(LW, LHh, new THREE.MeshStandardMaterial({ map: tint('clientsR'), roughness: .7 }), 2.05, top - LHh / 2, -0.994);
-  const LW2 = .62, LH2 = LW2 * IMG.clientsL.height / IMG.clientsL.width;
-  plane(LW2, LH2, new THREE.MeshStandardMaterial({ map: tint('clientsL'), roughness: .7 }), GX - .004, F + 1.70 - LH2 / 2, (-2.5 + GZA) / 2, -Math.PI / 2); }   // full-height logo wall (8 Dec: +WHO, UNDP, IMF, IFC ...)
+  const LW = .865, LHh = 2.3524, top = F + 2.3924;   // owner 14 Dec: edge to edge, from under the blue box to the bottom rail
+  plane(LW, LHh, new THREE.MeshStandardMaterial({ map: tint('clientsRFull'), roughness: .7 }), 2.05, top - LHh / 2, -0.993);
+  const LW2 = 1.015, LH2 = 1.6433;   // owner 14 Dec: edge to edge, from under the headline to the bottom rail
+  plane(LW2, LH2, new THREE.MeshStandardMaterial({ map: tint('clientsLFull'), roughness: .7 }), GX - .007, F + 1.6833 - LH2 / 2, (-2.5 + GZA) / 2, -Math.PI / 2); }   // full-height logo wall (8 Dec: +WHO, UNDP, IMF, IFC ...)
 // table + two chairs + pendant
 {
   const tw = oak(1, 1);
@@ -734,8 +744,8 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
   box(.48, .04, .6, oak(1, 2), -1.71, F + 1.02, -1.575);
   box(.43, .012, .53, M(0x2b2e31), -1.725, F + .006, -1.575);
   const ct = canvasTex(1800, 1440, (c, w, h) => { const u = w / 1.15;            // px per metre of panel
-    c.textBaseline = 'alphabetic';
-    c.fillStyle = '#34c6e8'; c.font = `600 ${.036 * u}px ${SANS}`; c.fillText('LET’S BREATHE FRESH', .07 * u, .085 * u);
+    c.fillStyle = '#17343c'; c.fillRect(0, 0, w, h); c.textBaseline = 'alphabetic';   // owner 14 Dec: teal is part of the print (PDF came out white)
+    c.fillStyle = '#34c6e8'; c.font = `600 ${.036 * u}px ${SANS}`; c.fillText('VAAYOO PRO1', .07 * u, .085 * u);   // owner 14 Dec: was LET’S BREATHE FRESH
     c.fillStyle = '#ffffff'; c.font = `400 ${.06 * u}px ${SANS}`; c.fillText('Mounts outside.', .07 * u, .155 * u); c.fillText('One opening. Every room.', .07 * u, .225 * u);
     // ---- artistic section sketch (owner, 8 Dec): PRO1 on the balcony, ONE wall opening, no ducts;
     //      positive pressure carries the air through the door gaps to every room
@@ -770,7 +780,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     pencil([[.1, FL], [.105, .52], [.125, .52], [.13, FL]]); for (let i = 0; i < 7; i++) { const a = -2.6 + i * .37; pencil([[.115, .52], [.115 + Math.cos(a) * .045, .52 + Math.sin(a) * .045]], 'rgba(140,200,150,.9)', 2); }
     // the PRO1 on the balcony wall, one short sleeve through the wall
     c.fillStyle = 'rgba(236,234,228,.95)'; c.fillRect(P(.16), P(.33), P(.105), P(.1)); pencil([[.16, .33], [.265, .33], [.265, .43], [.16, .43], [.16, .33]], 'rgba(23,52,60,.9)', 2);
-    c.fillStyle = '#17343c'; c.font = `700 ${.022 * u}px ${SANS}`; c.textAlign = 'center'; c.fillText('PRO1', P(.2125), P(.388)); c.textAlign = 'left';
+    c.fillStyle = '#17343c'; c.font = `700 ${.022 * u}px ${SANS}`; c.textAlign = 'center'; c.font = `600 ${.017 * u}px ${SANS}`; c.fillText('VaaYoo', P(.2125), P(.372)); c.font = `700 ${.022 * u}px ${SANS}`; c.fillText('PRO1', P(.2125), P(.404)); c.textAlign = 'left';
     line(WO - .005, .3875, WO + .02, .3875, 'rgba(52,198,232,1)', 2); line(WO - .005, .4025, WO + .02, .4025, 'rgba(52,198,232,1)', 2);
     // air paths: from the opening, spreading through the living room, under the door heads, room to room
     const flow = (pts, a = .95) => { c.setLineDash([P(.012), P(.008)]); c.strokeStyle = `rgba(52,198,232,${a})`; c.lineWidth = 4; c.beginPath(); c.moveTo(P(pts[0][0]), P(pts[0][1]));
@@ -793,9 +803,9 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     c.fillText('smoggy outside', P(.17), P(.305)); c.fillText('balcony', P(.17), P(.545));
     c.fillStyle = '#34c6e8'; c.font = `600 ${.019 * u}px ${SANS}`; c.fillText('one wall opening ↗', P(.2125), P(.458)); c.textAlign = 'left';
     // copy (owner, 8 Dec: no ducts; one opening; positive pressure)
-    c.fillStyle = '#c7d6db'; c.font = `500 ${.031 * u}px ${SANS}`;
-    ['Fits your build: Assess → Design → Install → Certify.', 'We give your MEP consultant the drawings and specs.', 'One wall opening; positive pressure reaches every room.', 'Every home air-tested at handover.'].forEach((l, i) => c.fillText(l, .07 * u, (.66 + i * .045) * u, .76 * u));
-    c.fillStyle = '#7f969e'; c.font = `500 ${.024 * u}px ${SANS}`; c.fillText('534 × 505 × 368 mm  ·  one wall opening, no ductwork', .07 * u, .87 * u, .76 * u);
+    c.fillStyle = '#c7d6db'; c.font = `500 ${.029 * u}px ${SANS}`;
+    ['Fits your build: Assess → Design → Install → Certify.', 'One wall opening; positive pressure reaches every room.', 'We provide design, engineering, installation,', 'and post-sale support.'].forEach((l, i) => c.fillText(l, .07 * u, (.66 + i * .048) * u, .74 * u));   // owner 14 Dec: counter aisle copy, as given
+    c.fillStyle = '#34c6e8'; c.font = `600 ${.034 * u}px ${SANS}`; c.fillText('We take care of your air.', .07 * u, .872 * u, 1.01 * u);   // owner 14 Dec (size line dropped)
     const q0x = .86 * u, q0y = .66 * u, qs = .2 * u, n = 25, cs = qs / n; c.fillStyle = '#fff'; c.fillRect(q0x - cs, q0y - cs, qs + cs * 2, qs + cs * 2);
     c.drawImage(IMG.qrSite, q0x, q0y, qs, qs);   // 14 Dec: real QR → site-visit form (was a placeholder pattern)
     c.fillStyle = '#34c6e8'; c.font = `600 ${.028 * u}px ${SANS}`; c.textAlign = 'center'; c.fillText('Book a free site visit', q0x + qs / 2, .62 * u); c.textAlign = 'left'; });
