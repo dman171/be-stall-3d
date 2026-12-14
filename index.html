@@ -328,7 +328,7 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   g.fillStyle = '#9fd8ea'; g.font = `italic 500 ${.046 * px}px ${SANS}`;   // origin line (owner, 14 Dec: 'India's healthiest')
   g.fillText('It began at Paharpur Business Centre, rated Delhi’s healthiest building by CPCB.', CX, .288 * VS * px, (LW - .03) * px);
   const cols = [   // order + copy per owner, 14 Dec
-    ['Air testing', 'ANY BUILDING', 'Particulate|matter, VOCs|and gases.',   // owner 14 Dec: say what is tested (BE testing brochure)
+    ['Air Testing', 'ANY BUILDING', 'Particulate|matter, VOCs|and gases.',   // owner 14 Dec: say what is tested (BE testing brochure)
       'Founder co-wrote|ISHRAE’s IAQ standard'],
     ['IQAir', 'ROOMS', 'Captures ultrafine|particles and|toxic gases.', 'Swiss engineered'],
     ['VaaYoo', 'HOMES / OFFICES', 'One unit,|whole home.', 'Made in India|BIS & CE certified'],   // owner 14 Dec: BIS & CE certified wherever VaaYoo says certified
@@ -353,7 +353,7 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   // mission moved to the lower zone, above the sketches (14 Dec)
   // the three proof numbers (owner, 14 Dec), set large
   const sx = 1.95 * px; g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(sx - .05 * px, .0 * px, .003 * px, .835 * VS * px);
-  { const colW = (HW - 1.95 - .06) * px, nx = (sx + HW * px) / 2 - .023 * px;   // review 4: equal air left/right   // owner 14 Dec: gaps too big — numbers as large as '25 million+' allows, labels on 2 larger lines, group spans heading top → last proof line
+  { const colW = (HW - 1.95 - .06) * px, nx = (sx + HW * px) / 2 + .037 * px;   /* audit 5: numbers column 60 mm right, centred in its space */   // review 4: equal air left/right   // owner 14 Dec: gaps too big — numbers as large as '25 million+' allows, labels on 2 larger lines, group spans heading top → last proof line
     g.font = `600 ${px}px ${SANS}`; const fN = Math.min(.14 * px, colW / g.measureText('25 million+').width * px), cap = fN * .71, fL = .062 * px, l1 = fN * .62, l2 = fL * 1.22;
     const top = (.0904 * VS - .13 * .71) * px, bot = (.765 + .05) * VS * px, blk = cap + l1 + l2, gap = (bot - top - 3 * blk) / 2;
     [['40+', 'years of', 'expertise'], ['15,000+', 'homes and', 'offices'], ['25 million+', 'sq ft of', 'clean air']].forEach(([n, a, b], i) => {
@@ -448,7 +448,7 @@ if (0) { const im = IMG.iqair, lw = .78,   // removed 14 Dec (owner)
   plane(FW, FH, printMat(pf), 0, PH / 2, PD / 2 + .002, 0, g);
   // back (owner 14 Dec): the brochure's India AQI map page, edge to edge; left + right faces = lightbox (content to come)
   { const bw = PD - .016, bh = PH - .016, mt = canvasTex(Math.round(bw * 2000), Math.round(bh * 2000), (c, W, Hh) => { c.fillStyle = '#edecec'; c.fillRect(0, 0, W, Hh);
-      const s2 = Math.min(W, Hh); c.drawImage(IMG.indiaMap, (W - s2) / 2, (Hh - s2) / 2, s2, s2); });
+      const s2 = Math.min(W, Hh); c.drawImage(IMG.indiaMap, (W - s2) / 2, (Hh - s2) / 2, s2, s2); c.fillStyle = '#edecec'; c.fillRect(0, Hh * .465, W * .285, Hh * .04); c.fillRect(0, Hh * .69, W * .285, Hh * .045); });   /* audit 5: two empty brochure rules covered */
     plane(PD - .016, bh, printMat(mt), -(PW / 2 + .002), PH / 2, 0, -Math.PI / 2, g);   // owner 14 Dec: map on the side next to the text face (faces into the stall)
     const litDraw = (c, W, Hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, Hh); const im = IMG.logoPRO1; let lw = W * .74, lh = lw * im.height / im.width; if (lh > Hh * .3) { lh = Hh * .3; lw = lh * im.width / im.height; }
       lw = W * .56; lh = lw * im.height / im.width; c.drawImage(im, (W - lw) / 2, Hh * .2 - lh / 2, lw, lh); const qs = Hh * .4, qy = Hh * .34; c.imageSmoothingEnabled = false; c.drawImage(IMG.qrWeb, (W - qs) / 2, qy, qs, qs); c.imageSmoothingEnabled = true; c.fillStyle = '#17343c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `500 ${Hh * .062}px ${SANS}`; c.fillText('Visit MyVaaYoo.com', W / 2, qy + qs + Hh * .1, W * .84); };   // 14 Dec (owner): myvaayoo.com QR under the PRO1 logo   // owner 14 Dec: PRO1 logo + myvaayoo.com
@@ -738,9 +738,10 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     for (let i = 0; i < a.length; i += 4) if (a[i + 3] > 0 && a[i + 2] < 120 && a[i] + a[i + 1] + a[i + 2] < 450) { a[i] = 140; a[i + 1] = 198; a[i + 2] = 63; }
     x.putImageData(d, 0, 0); return (vyMaxG = o); };
   const maxFace = (c, W, Hh, u) => { const im = maxLogo(), lw = W * .66, lh = lw * im.height / im.width;
-      c.drawImage(im, (W - lw) / 2, Hh * .4 + .1 * u - lh, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
-      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; if (W / u > .8) c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .18 * u, W - .12 * u); else { c.fillText('Purifies · heats', W / 2, Hh * .4 + .18 * u); c.fillText('cools · dehumidifies', W / 2, Hh * .4 + .235 * u); }   /* audit 14 Dec: group 40 mm lower, balanced */   // audit 14 Dec: two lines on the narrower side faces, no squeeze
-      { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } };
+      const two = !(W / u > .8), be0 = IMG.logoBEleaf, bh0 = W * .34 * be0.height / be0.width, G = lh + .08 * u + (two ? .055 * u : 0) + .13 * u + bh0, T = (Hh - G) / 2;   /* audit 5: whole group centred */
+      c.drawImage(im, (W - lw) / 2, T, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
+      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; if (W / u > .8) c.fillText('Purifies · heats · cools · dehumidifies', W / 2, T + lh + .08 * u, W - .12 * u); else { c.fillText('Purifies · heats', W / 2, T + lh + .08 * u); c.fillText('cools · dehumidifies', W / 2, T + lh + .135 * u); }   /* audit 14 Dec: group 40 mm lower, balanced */   // audit 14 Dec: two lines on the narrower side faces, no squeeze
+      { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, T + G - bh, bw, bh); } };
   lightbox(.905, PH, .612, { front: maxFace,   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
     left: maxFace, right: maxFace }, g);   // owner 14 Dec: sides carry the same logo + line as the front
   const mW = .88, mH = .45, mD = .58;   // MAX unit size still to confirm (fits the 905 × 612 top)
@@ -785,8 +786,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
       c.fillStyle = 'rgba(176,132,92,.95)'; c.fillRect(P(x - .002), P(.372), P(.019), P(FL - .016 - .372));   // door leaf
       pencil([[x - .002, .372], [x + .017, .372], [x + .017, FL - .016], [x - .002, FL - .016], [x - .002, .372]], 'rgba(233,240,242,.8)', 1.6);
       c.fillStyle = 'rgba(30,20,12,.9)'; c.beginPath(); c.arc(P(x + .0075), P(.465), P(.0035), 0, 7); c.fill();   // handle
-      const g = c.createRadialGradient(P(x + .0075), P(FL - .008), 0, P(x + .0075), P(FL - .008), P(.03)); g.addColorStop(0, 'rgba(120,230,255,.9)'); g.addColorStop(1, 'rgba(52,198,232,0)');
-      c.fillStyle = g; c.fillRect(P(x - .03), P(FL - .04), P(.075), P(.045)); });
+      c.save(); c.beginPath(); c.rect(P(x - .03), P(FL - .04), P(.075), P(.045)); c.clip(); for (let r = 8; r >= 1; r--) { c.fillStyle = `rgba(${Math.round(52 + 68 * (1 - r / 8))},${Math.round(198 + 32 * (1 - r / 8))},${Math.round(232 + 23 * (1 - r / 8))},.16)`; c.beginPath(); c.arc(P(x + .0075), P(FL - .008), P(.03 * r / 8), 0, 2 * Math.PI); c.fill(); } c.restore(); });   /* audit 5: glow as 8 vector rings (was a 25 dpi picture) */
     line(1.065, T0, 1.065, .33); line(1.08, T0, 1.08, .33); line(1.065, .44, 1.065, FL); line(1.08, .44, 1.08, FL);
     pencil([[1.065, .33], [1.08, .33], [1.08, .44], [1.065, .44], [1.065, .33]], 'rgba(233,240,242,.6)', 1.4);
     // balcony railing + plant
@@ -829,7 +829,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
     // light streak, bottom-left, as in the brochure
     const gr = c.createRadialGradient(.075 * u, .9 * u, 0, .075 * u, .9 * u, .32 * u); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.35, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = gr; c.fillRect(0, 0, w, h);
-    const lg = c.createLinearGradient(0, .58 * u, 0, .9 * u); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,.95)'); c.fillStyle = lg; c.fillRect(.07 * u, .58 * u, .004 * u, .32 * u);
+    const lg = c.createLinearGradient(0, .58 * u, 0, .87 * u); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,.95)'); c.fillStyle = lg; c.fillRect(.07 * u, .58 * u, .004 * u, .29 * u);   /* audit 5: ends at 50 mm margin */
     // VaaYoo PRO1 logo, recoloured: black 'PRO' → white for the teal ground
     { const im = IMG.logoPRO1, lh = .07 * u, lw = lh * im.width / im.height, o = document.createElement('canvas'); o.width = im.width; o.height = im.height;   // 14 Dec: recolour at the logo's full resolution (was face size: 51 dpi in print)
       const x = o.getContext('2d'); x.drawImage(im, 0, 0, o.width, o.height); const d = x.getImageData(0, 0, o.width, o.height), a = d.data;
@@ -837,7 +837,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
       x.putImageData(d, 0, 0); c.drawImage(o, .07 * u, .05 * u, lw, lh); }
     c.textBaseline = 'alphabetic'; c.fillStyle = '#ffffff';
     let fs = .3 * u; c.font = `300 ${fs}px ${HL}`; fs *= (.6 * u) / c.measureText('VAAYOO').width; c.font = `300 ${fs}px ${HL}`;
-    const X = .06 * u; c.fillText('VAAYOO', X, .14 * u + fs * .72); const yP = .14 * u + fs * 1.62;
+    const X = .06 * u; c.fillText('VAAYOO', X, .165 * u + fs * .72); const yP = .165 * u + fs * 1.62;   /* audit 5: more gap under the small logo */
     c.fillText('PRO', X, yP); const wp = c.measureText('PRO').width; c.fillStyle = '#8cc63f'; c.fillText('1', X + wp, yP); const w1 = c.measureText('1').width;
     c.fillStyle = '#ffffff'; c.font = `300 ${.046 * u}px ${HL}`; const sx = X + wp + w1 + .05 * u;
     [['No floor', 'footprint.'], ['No indoor', 'ducting.'], ['Easy', 'installation.']].forEach((ls, i) => ls.forEach((l, k) => c.fillText(l, sx, yP - fs * .68 + .02 * u + i * .135 * u + k * .052 * u)));
@@ -928,7 +928,7 @@ ipadStand(-0.85, 2.2, -0.25, 'Book a free site visit', ['Tell us your project', 
             c.fillStyle = '#ffffff'; c.font = `700 ${.062 * u}px ${SANS}`; c.fillText('360° Protection', X, .14 * u, M);   /* owner 14 Dec: 'INSIDE VAAYOO PRO1' removed */
       c.fillStyle = '#e6eef1'; c.font = `500 ${.022 * u}px ${SANS}`; pmText(c, 'Engineering clean air to achieve single-digit PM 2.5.', X, .18 * u, M);
       const im = IMG.nestStackCrop, SW = im.width, ih = .43 * u, iw = ih * SW / im.height, I0 = .215 * u, IX = .07 * u, sc = ih / im.height; c.drawImage(im, IX, I0, iw, ih);   // pre-cropped (left 2300 px) so the print keeps full resolution   // stack only (left 2300 px of the picture)
-      [[I0 + ih * .9, I0 + ih + 1, 0, 1], [I0 - 1, I0 + ih * .08, 1, 0]].forEach(([g0, g1, a0, a1]) => { const gr = c.createLinearGradient(0, g0, 0, g1); gr.addColorStop(0, `rgba(23,52,60,${a0})`); gr.addColorStop(1, `rgba(23,52,60,${a1})`); c.fillStyle = gr; c.fillRect(IX - 1, g0, iw + 2, g1 - g0); });   // 14 Dec audit: soft top and bottom edges (no hard cut through the pre-filter / beam)
+      [[I0 + ih * .9, I0 + ih + 1, 0, 1], [I0 - 1, I0 + ih * .08, 1, 0]].forEach(([g0, g1, a0, a1]) => { const gr = c.createLinearGradient(0, g0, 0, g1); gr.addColorStop(0, `rgba(23,52,60,${a0})`); gr.addColorStop(1, `rgba(23,52,60,${a1})`); c.fillStyle = gr; c.fillRect(IX - 1, g0, iw + 2, g1 - g0); }); { const rg = c.createLinearGradient(IX + iw * .82, 0, IX + iw + 1, 0); rg.addColorStop(0, 'rgba(23,52,60,0)'); rg.addColorStop(1, 'rgba(23,52,60,1)'); c.fillStyle = rg; c.fillRect(IX + iw * .82, I0 - 1, iw * .18 + 2, ih + 2); }   /* audit 5: soft right edge */   // 14 Dec audit: soft top and bottom edges (no hard cut through the pre-filter / beam)
       { const R = IX + iw, fs = .018 * u; c.font = `500 ${fs}px ${SANS}`; c.strokeStyle = '#ffffff'; c.lineWidth = .0012 * u;   // 5 filters + fan (air flows bottom to top)
         [[[1780, 1175], 1230, ['German fan', '(energy-efficient)']], [[2063, 1684], 1680, ['HEPA filter']], [[2089, 2035], 2000, ['Gas & odour filter', '(chemical filter)']], [[2101, 2457], 2430, ['Fine filter']], [[2035, 2600], 2690, ['Medium filter']], [[2089, 2790], 2950, ['Pre-filter', '(washable)']]].forEach(([[dx, dy], ty, ls]) => {
           const ax = IX + dx * sc, ay = I0 + dy * sc, ly = I0 + ty * sc; c.beginPath(); c.moveTo(ax, ay); c.lineTo(R + .006 * u, ay); c.lineTo(R + .022 * u, ly - .006 * u); c.stroke();
