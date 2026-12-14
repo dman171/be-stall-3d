@@ -16,7 +16,7 @@
   #hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#7d8c97;font-size:12px}
   #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#00A8CC;font-size:15px;z-index:9;background:#eef1f3}
 </style>
-<script src="assets2.js?v=24"></script>
+<script src="assets2.js?v=25"></script>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
@@ -213,7 +213,7 @@ const tealMat = M(TEAL, { roughness: .85 });
 const ZONE = 1.143;   // owner: 45" (1143 mm) of wall above the TVs and 45" below; TVs sit in the 30" between
 const RW = 3.048, RWH = 3.048, RZ0 = -1.0, RZ1 = RZ0 + RW, RZC = (RZ0 + RZ1) / 2, PAD = .127;   // 5" padding around all graphics
 box(.02, RWH, RW, tealMat, 2.49, F + RWH / 2, RZC);
-// teal filler removed 14 Dec (owner): wall is exactly 10 ft; the gap to the stall front stays as it was   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
+box(.02, RWH, 2.5 - RZ1, tealMat, 2.49, F + RWH / 2, (RZ1 + 2.5) / 2);   // 14 Dec (owner): no white strip: plain teal panel (452 mm, NO graphics) from the 10 ft wall end to the stall front; the 10 ft artwork is unchanged   // owner 14 Dec: white shell showed past the 10 ft wall — plain teal filler 452 mm to the stall front (no graphics)
 // oak fascia band along the top of the right wall, with downlights
 box(.4, .58, RW, oak(1, 4, Math.PI / 2), 2.5 - .2, F + RWH + .29, RZC);   // oak header sits ON the 10 ft wall: 3.048–3.628 m (12 ft limit 3.658 m)
 function downlight(x, y, z, intensity = 6, angle = .55) {
@@ -270,7 +270,7 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
 });
 
 // 14 Dec: four VaaYoo brochure sketches under the TVs, cut out and printed straight on the teal (Homes, Offices, Schools, Hotels)
-{ const ZT = F + 1.143 + .01,   // review 4: 26 mm higher
+{ const ZT = F + 1.023,   // owner 14 Dec audit: lower group centred in the 45" zone (equal gap under the TVs and above the 5" bottom padding)
      // 14 Dec: 60 mm under the TVs (was F + ZONE - PAD - .05)
     ZB = F + PAD, ZC = (RZ0 + RZ1) / 2, ZW = 2 * (RZ1 - .279 - .03 - ZC), Z0 = ZC - ZW / 2, Z1 = ZC + ZW / 2;   // review 14 Dec: centred on the TVs (wall centre), clear of the hashtag strip   // lower 45" zone less 5" padding
   const MT = canvasTex(Math.round(ZW * 1000), 200, (c, W, Hh) => { c.textAlign = 'center'; const u = W / ZW;
@@ -309,8 +309,8 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   // letter sizes (em): heading 120 mm, numbers 110, product names 68, body 50, sub/origin 42, proof 36, labels 34 mm
   g.textBaseline = 'alphabetic'; g.translate(0, .045 * px); const VS = 1.14;   // 14 Dec: rows opened up into the taller band   // review 2: whole block 40 mm lower
   const LW = 1.9, G0 = .03, CX = (G0 + (LW - .07) / 2) * px;   // review 3: grid inset 30 mm left, 40 mm short of the divider   // review 2: columns 12 mm right
-  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.13 * px}px ${SANS}`; g.letterSpacing = `${.005 * px}px`; g.fillText('PARTICLES MATTER.', CX, .0904 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
-  g.fillStyle = '#34c6e8'; g.font = `500 ${.066 * px}px ${SANS}`; g.letterSpacing = `${.003 * px}px`; g.fillText('WE ENGINEER CLEAN AIR SPACES.', CX, .1579 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';
+  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.13 * px}px ${SANS}`; g.letterSpacing = `${.005 * px}px`; g.fillText('YOU DESIGN THE SPACE.', CX, .0904 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
+  g.fillStyle = '#34c6e8'; g.font = `500 ${.066 * px}px ${SANS}`; g.letterSpacing = `${.003 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .1579 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';
   g.fillStyle = '#b9ccd3'; g.font = `500 ${.046 * px}px ${SANS}`;
   { const fs = .046 * px, y = .2263 * VS * px, R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
     const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
@@ -938,20 +938,19 @@ ipadStand(-0.85, 2.2, -0.25, 'Book a free site visit', ['Tell us your project', 
       c.fillStyle = '#ffffff'; c.font = `600 ${.03 * u}px ${SANS}`; ['Clean air for the', 'whole building.'].forEach((t, k) => c.fillText(t, X, .27 * u + k * .038 * u, M));
       { const CW = .168 * u, BX = X, RX = X + CW + .022 * u, RW = M - CW - .022 * u, y0 = .395 * u, bh = .044 * u, ag = .0125 * u;   // owner 14 Dec: our 7-step process as a vertical flowchart (BE Central APS p4) + benefits on the right
         c.fillStyle = '#34c6e8'; c.font = `600 ${.015 * u}px ${SANS}`; c.letterSpacing = `${.002 * u}px`; c.fillText('OUR PROCESS', BX, y0 - .016 * u); c.fillText('WHAT YOU GET', RX, y0 - .016 * u); c.letterSpacing = '0px';
-        [['Study & design'], ['End-user', 'discussion'], ['Pre-testing'], ['Proposal'], ['Install &', 'commission'], ['Post-testing &', 'live monitoring'], ['AMC']].forEach((ls, i) => {
+        [['Study & design'], ['User brief'], ['Pre-testing'], ['Proposal'], ['Installation'], ['Post-testing'], ['AMC']].forEach((ls, i) => {
           const by = y0 + i * (bh + ag); c.strokeStyle = 'rgba(52,198,232,.9)'; c.lineWidth = .0012 * u; c.beginPath(); c.roundRect(BX, by, CW, bh, .006 * u); c.stroke();
           c.fillStyle = '#34c6e8'; c.font = `700 ${.014 * u}px ${SANS}`; c.fillText(String(i + 1), BX + .008 * u, by + bh / 2 + .005 * u);
           c.fillStyle = '#ffffff'; c.font = `500 ${.0145 * u}px ${SANS}`; ls.forEach((t, k) => c.fillText(t, BX + .026 * u, by + bh / 2 + .005 * u + (k - (ls.length - 1) / 2) * .0175 * u, CW - .032 * u));
           if (i < 6) { const ax = BX + CW / 2, ay = by + bh + .001 * u; c.fillStyle = '#34c6e8'; c.fillRect(ax - .0006 * u, ay, .0012 * u, ag - .005 * u); c.beginPath(); c.moveTo(ax - .004 * u, ay + ag - .006 * u); c.lineTo(ax + .004 * u, ay + ag - .006 * u); c.lineTo(ax, ay + ag - .001 * u); c.closePath(); c.fill(); } });
-        bullets(c, u, RX, y0 + .012 * u, ['Retrofits into|existing|buildings', 'Dehumidification', 'Temperature|control', 'Multi-layer|filtration: a|series of filters', 'Fresh air in,|CO₂ down', 'Hidden: ceiling|or floor', 'No ozone, no|by-products'], RW - .02 * u, .0165, .062); }
+        bullets(c, u, RX, y0 + .03 * u, ['Retrofit', 'Humidity|control', 'Temperature|control', 'Multi-layer|filtration', 'Fresh air', 'Fully hidden', 'Zero ozone'], RW - .02 * u, .018, .067); }   // owner 14 Dec: shorter, less text
       c.fillStyle = '#9fd8ea'; c.font = `500 ${.018 * u}px ${SANS}`; ['Hotels · offices · schools', 'gyms · clinics · homes'].forEach((t, k) => c.fillText(t, X, .835 * u + k * .026 * u, M)); });
     plane(SW2, FH, printMat(aT), -.2525, .45, 0, -Math.PI / 2, g);
     // BACK: Pollution Kavach (brochure p12–13)
-    const kT = face(FW, FH, (c, W, Hh, u) => { const X = .035 * u, M = FW * u - 2 * X;   // owner 14 Dec: title + 5 points only (no sub line, picture, rule or paragraph), spread over the full face
-      c.fillStyle = '#ffffff'; c.font = `700 ${.062 * u}px ${SANS}`; c.fillText('POLLUTION', X, .115 * u, M); c.fillText('KAVACH', X, .178 * u, M); c.fillStyle = CY; c.fillRect(X, .205 * u, .06 * u, .004 * u);
-      [['24×7 MONITORING', 'Always aware of what’s|happening in your air.'], ['REAL-TIME AIR QUALITY', 'Stay informed about key|air-quality parameters.'], ['REMOTE DIAGNOSTICS', 'Experts assess system|performance.'],
-       ['PREDICTIVE ALERTS', 'Know before a small issue|becomes a bigger one.'], ['EXPERT AIRCARE', 'Supervised by a dedicated|air-quality support team.']].forEach(([t, d], i) => { const y = .3 * u + i * .122 * u;
-        c.fillStyle = '#34c6e8'; c.font = `700 ${.026 * u}px ${SANS}`; c.fillText(t, X, y, M); c.fillStyle = '#e6eef1'; c.font = `500 ${.022 * u}px ${SANS}`; d.split('|').forEach((l, k) => c.fillText(l, X, y + .034 * u + k * .029 * u, M)); }); });
+    const kT = face(FW, FH, (c, W, Hh, u) => { const X = .035 * u, M = FW * u - 2 * X;   // owner 14 Dec: owner's shield artwork as the heading, then the 5 points without sub lines
+      const im = IMG.kavShield, iw = .37 * u, ih = iw * im.height / im.width; c.drawImage(im, (FW * u - iw) / 2, .035 * u, iw, ih);
+      ['24×7 Monitoring', 'Real-time air quality', 'Remote diagnostics', 'Predictive alerts', 'Expert AirCare'].forEach((t, i) => { const y = .035 * u + ih + .07 * u + i * .066 * u;
+        c.fillStyle = CY; c.fillRect(X, y - .019 * u, .014 * u, .014 * u); c.fillStyle = '#ffffff'; c.font = `600 ${.029 * u}px ${SANS}`; c.fillText(t, X + .03 * u, y, M - .03 * u); }); });
     plane(FW, FH, printMat(kT), 0, .45, -.2025, Math.PI, g); }
   const glow = box(.46, .012, .36, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbdf3ff, emissiveIntensity: 1.2 }), 0, .936, 0, g);
   const pleatTex = d => canvasTex(300, 450, (c, w, h) => { const cl = [243, 241, 234], dk = [59, 50, 41];
