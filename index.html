@@ -269,7 +269,7 @@ TVZ.forEach((z, i) => { ELEV.push({ src: () => tvTex[i].image, z, y: TVY, w: TVW
 });
 
 // 14 Dec: four VaaYoo brochure sketches under the TVs, cut out and printed straight on the teal (Homes, Offices, Schools, Hotels)
-{ const ZT = F + 1.023,   // owner 14 Dec audit: lower group centred in the 45" zone (equal gap under the TVs and above the 5" bottom padding)
+{ const ZT = F + .978,   /* audit 14 Dec: 45 mm lower = equal space above and below */   // owner 14 Dec audit: lower group centred in the 45" zone (equal gap under the TVs and above the 5" bottom padding)
      // 14 Dec: 60 mm under the TVs (was F + ZONE - PAD - .05)
     ZB = F + PAD, ZC = (RZ0 + RZ1) / 2, ZW = 2 * (RZ1 - .279 - .03 - ZC), Z0 = ZC - ZW / 2, Z1 = ZC + ZW / 2;   // review 14 Dec: centred on the TVs (wall centre), clear of the hashtag strip   // lower 45" zone less 5" padding
   const MT = canvasTex(Math.round(ZW * 1000), 200, (c, W, Hh) => { c.textAlign = 'center'; const u = W / ZW;
@@ -312,15 +312,15 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   // letter sizes (em): heading 120 mm, numbers 110, product names 68, body 50, sub/origin 42, proof 36, labels 34 mm
   g.textBaseline = 'alphabetic'; { const KS = .9; g.translate(W * (1 - KS) / 2, 0); g.scale(KS, KS); } g.translate(0, .045 * px); const VS = 1.14;   // owner 14 Dec final: whole block scaled to 90% to sit inside the 5" padding top and bottom   // 14 Dec: rows opened up into the taller band   // review 2: whole block 40 mm lower
   const LW = 1.9, G0 = .03, CX = (G0 + (LW - .07) / 2) * px;   // review 3: grid inset 30 mm left, 40 mm short of the divider   // review 2: columns 12 mm right
-  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.088 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('YOU DESIGN THE SPACE.', CX, .0636 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
-  g.fillStyle = '#34c6e8'; g.font = `600 ${.088 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .1548 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';   // owner 14 Dec: both heading lines the same size and weight
+  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = `600 ${.084 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('YOU DESIGN THE SPACE.', CX, .0615 * VS * px, (LW - .03) * px);   // review 4: 92 mm caps, clear grouping   // owner 14 Dec: new heading, all caps (was 'Four decades of cleaner air')
+  g.fillStyle = '#34c6e8'; g.font = `600 ${.084 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .150 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';   // owner 14 Dec: both heading lines the same size and weight
   g.fillStyle = '#b9ccd3'; g.font = `500 ${.046 * px}px ${SANS}`;
-  { const fs = .046 * px, y = .2263 * VS * px, R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
+  { const fs = .046 * px, y = .238 * VS * px,   /* owner 14 Dec: more air under the heading */ R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
     const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
     const mc = document.createElement('canvas').getContext('2d'), mw = (t, f) => { mc.font = f; mc.letterSpacing = '0px'; return mc.measureText(t).width; }; const tw = seg.reduce((a, [t, f]) => a + mw(t, f), 0); let x = CX - tw / 2; g.textAlign = 'left'; g.letterSpacing = '0px';
     seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; const lead = t.startsWith(' ') ? mw(' ', f) : 0; g.fillText(t.trim(), x + lead, y + dy); x += mw(t, f); }); g.textAlign = 'center'; }   // spaces as measured steps, not glyphs (the PDF export drops edge spaces)
   g.fillStyle = '#9fd8ea'; g.font = `italic 500 ${.046 * px}px ${SANS}`;   // origin line (owner, 14 Dec: 'India's healthiest')
-  g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .2789 * VS * px, (LW - .03) * px);
+  g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .288 * VS * px, (LW - .03) * px);
   const cols = [   // order + copy per owner, 14 Dec
     ['Air testing', 'ANY BUILDING', 'Particulate|matter, VOCs|and gases.',   // owner 14 Dec: say what is tested (BE testing brochure)
       'Founder co-wrote|ISHRAE’s IAQ standard'],
@@ -335,8 +335,8 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
     const x = G0 * px + i * colW + colW / 2; g.textAlign = 'center';
     g.fillStyle = '#34c6e8'; g.font = `600 ${ns * px}px ${SANS}`; g.fillText(name, x, .385 * VS * px);   // owner 14 Dec: new tags + up to 4 body lines; rows tightened
     g.fillStyle = '#9fd8ea'; g.font = `600 ${.036 * px}px ${SANS}`; g.fillText(tag, x, .44 * VS * px, inner);
-    g.fillStyle = '#e6eef1'; g.font = `500 ${.05 * px}px ${SANS}`;
-    body.split('|').forEach((l, k) => g.fillText(l, x, (.52 + k * .058) * VS * px, inner));   // hand-set line breaks
+    g.fillStyle = '#e6eef1'; g.font = `500 ${.047 * px}px ${SANS}`;
+    body.split('|').forEach((l, k) => g.fillText(l, x, (.538 + k * .054) * VS * px, inner));   // owner 14 Dec: more space under the tags   // hand-set line breaks
     g.fillStyle = 'rgba(52,198,232,.55)'; g.fillRect(x - .02 * px, (.765 * VS - .039 * .71 - .025) * px, .04 * px, .003 * px);   // review 4: short rule so the gaps above read as planned
     g.fillStyle = '#5fd6f2'; g.font = `italic 600 ${.039 * px}px ${SANS}`;
     proof.split('|').forEach((l, k) => g.fillText(l, x, (.765 + k * .05) * VS * px, inner));
@@ -729,7 +729,7 @@ downlight(-2.0, pTop - .2, PZ - .25, 7); downlight(-1.0, pTop - .2, PZ - .25, 7)
   const PH = .762;   // fabricator: H 762 × 612 × 905; owner 14 Dec: SIDEWAYS — the 905 side faces the aisle; lit on 3 sides, back against the glass cabin
   const maxFace = (c, W, Hh, u) => { const im = IMG.logoVYMAX, lw = W * .66, lh = lw * im.height / im.width;
       c.drawImage(im, (W - lw) / 2, Hh * .4 + .06 * u - lh, lw, lh);   /* audit 14 Dec: headline group 60 mm lower, closer to the logo */
-      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .14 * u, W - .12 * u);
+      c.fillStyle = '#0b2a33'; c.textAlign = 'center'; c.font = `700 ${.04 * u}px ${SANS}`; if (W / u > .8) c.fillText('Purifies · heats · cools · dehumidifies', W / 2, Hh * .4 + .14 * u, W - .12 * u); else { c.fillText('Purifies · heats', W / 2, Hh * .4 + .14 * u); c.fillText('cools · dehumidifies', W / 2, Hh * .4 + .195 * u); }   // audit 14 Dec: two lines on the narrower side faces, no squeeze
       { const be = IMG.logoBEleaf, bw = W * .34, bh = bw * be.height / be.width; c.drawImage(be, (W - bw) / 2, Hh - .06 * u - bh, bw, bh); } };
   lightbox(.905, PH, .612, { front: maxFace,   // owner 14 Dec: BreatheEasy leaf logo (no ISO line) at the bottom; MAX line = purifies first   // owner: line strengthened
     left: maxFace, right: maxFace }, g);   // owner 14 Dec: sides carry the same logo + line as the front
@@ -1068,7 +1068,7 @@ document.getElementById('shot').onclick = () => {
 };
 window.__s = { camera, controls, scene, THREE, renderer, composer };
 { const km = new URLSearchParams(location.search).get('km');   // 14 Dec: component key map: numbered markers that match the print PDF numbers
-  if (km) { const pts = JSON.parse(atob(km)), ov = document.createElement('canvas'); ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:50'; document.body.appendChild(ov);
+  if (km) { const hide = (new URLSearchParams(location.search).get('kmhide') || '').split(',').map(Number), pts = JSON.parse(atob(km)).filter(p => !hide.includes(p[0])), ov = document.createElement('canvas'); ov.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:50'; document.body.appendChild(ov);
     const draw = () => { ov.width = innerWidth; ov.height = innerHeight; const g = ov.getContext('2d'), v = new THREE.Vector3(), r = Math.max(15, innerHeight * .022);
       pts.forEach(([n, x, y, z, nx, nz]) => { if (nx !== undefined && (camera.position.x - x) * nx + (camera.position.z - z) * nz <= 0) return; v.set(x, y, z).project(camera); if (v.z > 1) return;
         const sx = (v.x + 1) / 2 * innerWidth, sy = (1 - v.y) / 2 * innerHeight; g.beginPath(); g.arc(sx, sy, r, 0, 2 * Math.PI); g.fillStyle = '#e8312b'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.stroke();
