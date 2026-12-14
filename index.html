@@ -316,11 +316,11 @@ const histTex = canvasTex(Math.round(HW * 1200), Math.round(HH * 1200), (g, W, H
   g.fillStyle = '#34c6e8'; g.font = `600 ${.084 * px}px ${SANS}`; g.letterSpacing = `${.004 * px}px`; g.fillText('WE CLEAN ITS AIR.', CX, .150 * VS * px, (LW - .03) * px); g.letterSpacing = '0px';   // owner 14 Dec: both heading lines the same size and weight
   g.fillStyle = '#b9ccd3'; g.font = `500 ${.046 * px}px ${SANS}`;
   { const fs = .046 * px, y = .238 * VS * px,   /* owner 14 Dec: more air under the heading */ R = `500 ${fs}px ${SANS}`, B = `700 ${fs}px ${SANS}`, SUP = `700 ${fs * .6}px ${SANS}`;   // owner 14 Dec: IQAir line removed; '1st and largest' bold, 'st' raised
-    const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0]];
+    const seg = [['India’s ', R, '#b9ccd3', 0], ['1', B, '#ffffff', 0], ['st', SUP, '#ffffff', -fs * .32], [' and largest', B, '#ffffff', 0], [' indoor air quality company', R, '#b9ccd3', 0], [' · ISO 9001:2015 certified', R, '#b9ccd3', 0]];   // owner 14 Dec: ISO line
     const mc = document.createElement('canvas').getContext('2d'), mw = (t, f) => { mc.font = f; mc.letterSpacing = '0px'; return mc.measureText(t).width; }; const tw = seg.reduce((a, [t, f]) => a + mw(t, f), 0); let x = CX - tw / 2; g.textAlign = 'left'; g.letterSpacing = '0px';
     seg.forEach(([t, f, col, dy]) => { g.font = f; g.fillStyle = col; const lead = t.startsWith(' ') ? mw(' ', f) : 0; g.fillText(t.trim(), x + lead, y + dy); x += mw(t, f); }); g.textAlign = 'center'; }   // spaces as measured steps, not glyphs (the PDF export drops edge spaces)
   g.fillStyle = '#9fd8ea'; g.font = `italic 500 ${.046 * px}px ${SANS}`;   // origin line (owner, 14 Dec: 'India's healthiest')
-  g.fillText('It began at Paharpur Business Centre, Delhi, rated India’s healthiest building.', CX, .288 * VS * px, (LW - .03) * px);
+  g.fillText('It began at Paharpur Business Centre, rated Delhi’s healthiest building by CPCB.', CX, .288 * VS * px, (LW - .03) * px);
   const cols = [   // order + copy per owner, 14 Dec
     ['Air testing', 'ANY BUILDING', 'Particulate|matter, VOCs|and gases.',   // owner 14 Dec: say what is tested (BE testing brochure)
       'Founder co-wrote|ISHRAE’s IAQ standard'],
